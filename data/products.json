@@ -10,9 +10,3182 @@
     "location": "Central Luzon, Philippines",
     "currency": "₱",
     "currencyCode": "PHP",
-    "defaultWristSizes": ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"]
+    "defaultWristSizes": [
+      "14cm",
+      "15cm",
+      "16cm",
+      "17cm",
+      "18cm",
+      "19cm",
+      "20cm"
+    ]
   },
-  "products": [],
+  "products": [
+    {
+      "id": "peach-horizon",
+      "name": "Peach Horizon",
+      "price": 999,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785732638595,
+      "description": "Radiating the warm, joyful energy of Freeform Peach Sunstone amplified by pure Clear Quartz, this bracelet dissolves self-doubt, ignites creative passion, and boosts your natural confidence. It fills your energy field with optimism and vital warmth, helping you step into your power with enthusiasm and ease.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800050065_uxuxt_img_1923.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800050133_zoior_img_1925.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800050172_47uqs_img_1953.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800050066_np2wt_img_1924.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "the-calm-conduit",
+      "name": "The Calm Conduit",
+      "price": 999,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785721945998,
+      "description": "By pairing the grounding, stress-soothing vibrations of Matcha Alashan Agate with the purifying clarity of Clear Quartz, this bracelet calms an overactive mind, clears negative mental fog, and keeps your body feeling centered and refreshed throughout the day.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800396810_lbzl0_img_1874.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800396813_zbg17_img_1878.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800396878_28pgo_img_1876.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800396916_98da3_img_1877.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "abundance-in-motion",
+      "name": "Abundance in Motion",
+      "price": 390,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785721853893,
+      "description": "By igniting your drive and confidence through Red Carnelian and Pyrite, this bracelet activates your proactive mindset while Lemon Citrine and Green Aventurine continuously magnetize luck, career breakthroughs, and financial opportunities directly into your path.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800487021_pbn00_img_1859.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800487124_1woce_img_1865.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800487087_adx5q_img_1863.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800487022_q0d77_img_1864.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 0,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "the-trinity-matrix",
+      "name": "The Trinity Matrix",
+      "price": 580,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785733456306,
+      "description": "By linking six powerful stones in groups of three—amplified by the fiery, prosperous energy of Pyrite after every single bead—this bracelet offers total energy alignment from root to crown. It anchors your boundaries with Gold Sheen Obsidian, fuels your passion and drive with Carnelian, heals and opens your heart with Unakite and Green Aventurine, and sharpens mental focus and intuition with Amethyst and Fluorite. The result is a continuous, protective circuit of balance, confidence, and manifestational power.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799990787_c1noa_img_1931.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799990853_d9ddw_img_1932.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799990788_remys_img_1934.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799990892_ky5o1_img_1950.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 25,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "sunlit-grace",
+      "name": "Sunlit Grace",
+      "price": 1300,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785733738740,
+      "description": "Blending the bright optimism of Lemon Citrine with the gentle, intuitive warmth of Pink Moonstone, this bracelet radiates joy, confidence, and heart-centered alignment. Amplified by the Clear Quartz heart charm and grounded by protective Gold Hematite, it lifts your spirit, attracts positive abundance, and keeps you moving through your day with graceful self-assurance.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799927897_3u2qo_img_1941.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799928006_52fn6_img_1945.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799927898_rl8yj_img_1946.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799927967_dvetx_img_1947.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "alashan-latte",
+      "name": "Alashan Latte",
+      "price": 999,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785732487203,
+      "description": "Offering a soothing blend of creamy earth tones and pure light, this bracelet grounds emotional stress and replaces inner restlessness with a cozy sense of calm and balance. Amplified by Clear Quartz, the Milk Tea Alashan Agate clears mental fog, keeping your mind sharp and your aura peacefully centered throughout the day.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800156756_3az6w_img_1911.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800156866_4le2h_img_1913.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800156758_tpdo0_img_1914.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800156823_q393u_img_1915.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "aura-of-divine-grace",
+      "name": "Aura of Divine Grace",
+      "price": 2000,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785729697214,
+      "description": "By unifying the deep spiritual wisdom of Uruguayan Amethyst with the rare, high-frequency love of Purple Rose Quartz, this bracelet opens your heart and mind to profound inner peace, emotional healing, and heightened intuition. Magnified by pure Clear Quartz, it acts as a luminous shield that elevates your personal vibration while keeping your energy clear, calm, and aligned with self-love.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800205695_2s2x3_img_1904.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800205759_pz0y1_img_1910.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800205797_2a1zj_img_1909.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800205696_50r7p_img_1905.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "luna-s-shield",
+      "name": "Luna’s Shield",
+      "price": 800,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785676619464,
+      "description": "Infused with the grounding shield of Black Tourmaline, Hematite, and Smokey Quartz, this bracelet absorbs stress and deflects negative energy to keep you centered on every journey. Meanwhile, the gentle energies of Amethyst, Moonstone, and Rose Quartz promote serene intuition, calm emotional balance, and a sense of peaceful protection wherever you wander.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801234289_73ytl_img_1888.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801234359_x9f4b_img_1891.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801234287_9v4np_img_1889.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801234400_r6muy_img_1890.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "aura-of-creation",
+      "name": "Aura of Creation",
+      "price": 890,
+      "category": "personalized",
+      "featured": false,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785735759218,
+      "description": "Crafted with powerful fertility stones, this bracelet works in synergy to awaken your body's vital creative energy and align your natural cycles for conception. Red Carnelian and Unakite recharge physical vitality and stimulate healthy tissue growth in the womb, while Moonstone and Aquamarine balance hormones and ease emotional anxiety around getting pregnant. Magnified by Clear Quartz and anchored by the Big Rose Quartz Heart, it surrounds you with deep love, emotional readiness, and amplified intention to welcome new life.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785799857392_zcpcj_img_0288.jpeg"
+      ],
+      "sizes": [
+        "15cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": null,
+      "saleUntil": null
+    },
+    {
+      "id": "carnelian-faceted",
+      "name": "Carnelian (Faceted)",
+      "price": 600,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785891976208,
+      "description": "Carnelian is widely believed to boost vitality, energy, and physical stamina while inspiring creative passion and personal drive. It is also thought to build self-confidence, overcome procrastination, and promote emotional stability during challenging decisions.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785891911425_mvz97_img_2126.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785891911554_4g2sp_img_2130.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785891911508_kwy66_img_2129.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785891911430_zjqow_img_2127.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "the-blooming-heart",
+      "name": "The Blooming Heart",
+      "price": 780,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785720819557,
+      "description": "Infused with the gentle warmth of Flower Amber and the loving energies of Rose Quartz and Amethyst, this bracelet dissolves emotional heaviness to restore joy, peace, and deep self-compassion. Amplified by Clear Quartz and grounded by Hematite, it surrounds you with a serene, protective aura that keeps your heart open while keeping your boundaries strong.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800537685_nvqw1_img_1898.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800537751_fsw8t_img_1900.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800537789_38izl_img_1902.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800537684_1vxk7_img_1899.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "manifest-and-multiply",
+      "name": "Manifest and Multiply",
+      "price": 999,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785682222992,
+      "description": "By amplifying your intentions with Clear Quartz, this powerful blend of Citrine, Pyrite, Green Aventurine, and Tiger’s Eye aligns your mindset with financial growth while continuously drawing luck, abundance, and lucrative opportunities straight to you.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800989454_hqpra_img_1880.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800989457_moxle_img_1886.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800989522_ctw4o_img_1884.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800989561_37o6h_img_1887.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "8mm+",
+        "Other Sizes"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "green-aventurine-2",
+      "name": "Green Aventurine 2",
+      "price": 420,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785808310687,
+      "description": "Green Aventurine is celebrated as the \"Stone of Opportunity,\" widely known for attracting good luck, wealth, and unexpected financial prosperity. Beyond luck, it acts as a powerful heart healer, comforting emotional wounds while instilling optimism, confidence, and a renewed zest for life.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785808293618_o4duz_img_2036.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785808293619_6258n_img_2037.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785808293676_b35hs_img_2038.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785808293713_2uoya_img_2039.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "8mm+"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "aura-of-queens",
+      "name": "Aura of Queens",
+      "price": 1800,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785722037148,
+      "description": "Combining the high-vibrational power of Uruguayan Amethyst and Starlight Rose Quartz, this bracelet deeply soothes anxiety, clears emotional blockages, and opens your heart to unconditional self-love and higher intuition. Amplified by Clear Quartz and anchored by protective Hematite, it creates a serene aura around you, allowing you to move through your day with mental clarity, grace, and inner peace.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800264926_4rpgs_img_1866.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800264926_rv4el_img_1867.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800264924_tav7s_img_1873.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800264966_oyt9u_img_1871.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "panchita",
+      "name": "Panchita",
+      "price": 1000,
+      "category": "personalized",
+      "featured": false,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785801637557,
+      "description": "",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801597465_0h3xg_img_1980.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801597569_jwcoy_img_1983.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801597463_07wa3_img_1981.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801597530_9fuh8_img_1984.jpeg"
+      ],
+      "sizes": [
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": null,
+      "saleUntil": null
+    },
+    {
+      "id": "panchito",
+      "name": "Panchito",
+      "price": 1000,
+      "category": "personalized",
+      "featured": false,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785801692036,
+      "description": "",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801680168_jiuva_img_1986.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801680166_vy6x4_img_1990.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801680167_3xguf_img_1988.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785801680213_9fj5j_img_1989.jpeg"
+      ],
+      "sizes": [
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": null,
+      "saleUntil": null
+    },
+    {
+      "id": "epeng-s-blanket",
+      "name": "Epeng’s Blanket",
+      "price": 1200,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785804695548,
+      "description": "",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785804685046_b3mvb_img_2028.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785804685051_9be0t_img_2023.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785804685114_k3f18_img_2024.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785804685153_4ecdk_img_2025.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [],
+      "salePercentage": null,
+      "saleUntil": null
+    },
+    {
+      "id": "bernadette-s-anchor",
+      "name": "Bernadette’s Anchor",
+      "price": 490,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785808115406,
+      "description": "This bracelet is perfect companion for healing and adventure: Rose Quartz gently releases past emotional wounds with self-compassion, Amethyst offers calming protection for stressful travel, Peach Sunstone ignites joyful stamina for runs, and Hematite keeps grounded and steady through every step forward.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785807934805_d7kh7_img_2049.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785807934807_5yurq_img_2051.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785807934866_0xzrn_img_2052.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785807934903_hh918_img_2053.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": null,
+      "saleUntil": null
+    },
+    {
+      "id": "carnelian-disco-ball-faceted",
+      "name": "Carnelian (Disco Ball Faceted)",
+      "price": 680,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785891874283,
+      "description": "Carnelian is widely believed to boost vitality, energy, and physical stamina while inspiring creative passion and personal drive. It is also thought to build self-confidence, overcome procrastination, and promote emotional stability during challenging decisions.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785891752784_nlpn6_img_2122.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785891752768_2ksq2_img_2123.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785891752875_brdsf_img_2125.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785891752783_eh6dd_img_2124.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "green-aventurine-1",
+      "name": "Green Aventurine 1",
+      "price": 400,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 4,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785808241978,
+      "description": "Green Aventurine is celebrated as the \"Stone of Opportunity,\" widely known for attracting good luck, wealth, and unexpected financial prosperity. Beyond luck, it acts as a powerful heart healer, comforting emotional wounds while instilling optimism, confidence, and a renewed zest for life.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785808199534_tqa9w_img_2032.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785808199598_a9jmr_img_2033.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785808199635_xr40x_img_2035.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785808199533_kgwik_img_2034.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "clarity-crown",
+      "name": "Clarity Crown",
+      "price": 490,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785807916451,
+      "description": "This thoughtful curation provides high-vibe mental clarity, peace, and spiritual intuition through the soothing energy of white jade, amethyst, and aquamarine. At the same time, the hematite spacers act as an essential energetic anchor, grounding those calming frequencies so you stay centered, protected, and balanced throughout your day.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785807800932_lfj5u_img_2054.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785807800945_e9jgx_img_2057.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785807801021_idpqm_img_2059.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785807800945_sqjvh_img_2056.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "the-vanguard-s-shield",
+      "name": "The Vanguard’s Shield",
+      "price": 800,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785685011922,
+      "description": "Designed to safeguard your journey, the powerful combination of Black Tourmaline, Hematite, and Tiger’s Eye provides a heavy-duty shield against negative vibes while boosting focus, strength, and spatial awareness on the road. Paired with the calming intuition of Amethyst and Moonstone, it eases travel anxiety, keeps your mind sharp during unexpected delays, and ensures you navigate every destination with quiet confidence.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800578392_bsegs_img_1893.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800578393_jwhz5_img_1897.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800578502_tr09b_img_1895.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785800578459_bsmza_img_1896.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "carnelian-4",
+      "name": "Carnelian 4",
+      "price": 350,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785893693252,
+      "description": "Stone size: 4mm+ \nCarnelian is widely believed to boost vitality, energy, and physical stamina while inspiring creative passion and personal drive. It is also thought to build self-confidence, overcome procrastination, and promote emotional stability during challenging decisions.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893662447_qgd6m_img_2150.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893662446_jhwf7_img_2151.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893662581_5i76c_img_2153.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893662531_8t2h7_img_2152.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm",
+        "18cm"
+      ],
+      "stoneSizes": [],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "amazonite-1",
+      "name": "Amazonite 1",
+      "price": 700,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785897907478,
+      "description": "Amazonite is known as a stone of harmony and communication that helps soothe the nervous system and relieve stress or anxiety. It also empowers you to express your true feelings and thoughts clearly without being overwhelmed by emotion.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785897801471_ecceh_img_2158.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785897801458_uit51_img_2160.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785897801613_aavsz_img_2159.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785897801614_ugjl0_img_2161.jpeg"
+      ],
+      "sizes": [
+        "17cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm+"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "carnelian-lucky-turn",
+      "name": "Carnelian (Lucky Turn)",
+      "price": 1600,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785893780382,
+      "description": "Carnelian is widely believed to boost vitality, energy, and physical stamina while inspiring creative passion and personal drive. It is also thought to build self-confidence, overcome procrastination, and promote emotional stability during challenging decisions.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893730988_keq8y_img_2154.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893730990_klsb3_img_2155.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893730991_zijky_img_2156.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893731057_aqzf0_img_2157.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "12mm"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "carnelian-3",
+      "name": "Carnelian 3",
+      "price": 700,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785893616309,
+      "description": "Carnelian is widely believed to boost vitality, energy, and physical stamina while inspiring creative passion and personal drive. It is also thought to build self-confidence, overcome procrastination, and promote emotional stability during challenging decisions.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893577798_p5vth_img_2146.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893577795_2aphy_img_2147.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893577875_0k0dl_img_2148.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893577929_p6ehc_img_2149.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "12mm+"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "carnelian-barrel",
+      "name": "Carnelian (Barrel)",
+      "price": 490,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785893562347,
+      "description": "Carnelian is widely believed to boost vitality, energy, and physical stamina while inspiring creative passion and personal drive. It is also thought to build self-confidence, overcome procrastination, and promote emotional stability during challenging decisions.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893518757_f0ida_img_2141.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893518759_dr480_img_2142.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893518801_p6cy7_img_2145.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785893518760_6boh4_img_2144.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "labradorite-1",
+      "name": "Labradorite 1",
+      "price": 430,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785898343162,
+      "description": "Labradorite is celebrated as a stone of transformation and magic that enhances intuition, spiritual awareness, and psychic abilities. It creates a protective barrier around your aura to shield against negative energies and prevent energy leaks throughout the day. Additionally, it helps banish fears, insecurity, and mental chatter while boosting perseverance and self-trust during periods of change.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898247724_tcack_img_2192.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898247764_fknxp_img_2193.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898247723_hhq5y_img_2194.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898247720_9cx56_img_2190.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "7mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "amazonite-3",
+      "name": "Amazonite 3",
+      "price": 900,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 3,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785898187057,
+      "description": "Amazonite is known as a stone of harmony and communication that helps soothe the nervous system and relieve stress or anxiety. It also empowers you to express your true feelings and thoughts clearly without being overwhelmed by emotion. Additionally, it is believed to shield against electromagnetic pollution by absorbing stray energy from cell phones, computers, and micro-electronics",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898129634_1gf39_img_2169.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898129528_5g8hd_img_2166.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898129526_z5c3i_img_2168.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898129593_9sj9t_img_2167.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "10mm",
+        "11mm+"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "amazonite-2",
+      "name": "Amazonite 2",
+      "price": 1400,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785898092259,
+      "description": "Amazonite is known as a stone of harmony and communication that helps soothe the nervous system and relieve stress or anxiety. It also empowers you to express your true feelings and thoughts clearly without being overwhelmed by emotion. Additionally, it is believed to shield against electromagnetic pollution by absorbing stray energy from cell phones, computers, and micro-electronics.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785897949914_8ls54_img_2165.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785897949848_fqqmg_img_2162.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785897949846_0f077_img_2164.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785897949957_o5m36_img_2163.jpeg"
+      ],
+      "sizes": [
+        "18cm",
+        "17cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "13mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "labradorite-2",
+      "name": "Labradorite 2",
+      "price": 900,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785898428873,
+      "description": "Labradorite is celebrated as a stone of transformation and magic that enhances intuition, spiritual awareness, and psychic abilities. It creates a protective barrier around your aura to shield against negative energies and prevent energy leaks throughout the day. Additionally, it helps banish fears, insecurity, and mental chatter while boosting perseverance and self-trust during periods of change.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898400330_et7a4_img_2195.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898400331_gayg8_img_2196.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898400328_xqs62_img_2198.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898400370_hvql5_img_2197.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "8mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": ""
+    },
+    {
+      "id": "sovereign-fortune",
+      "name": "Sovereign Fortune",
+      "price": 650,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785989828997,
+      "description": "This bracelet is designed for overall protection and balance in life, featuring an Evil Eye charm, Black Tourmaline, and Hematite to shield you and your family from envy, negative energy, and stress. Health stones like Jade, Shungite, and Blood Amber are amplified by Clear Quartz to enhance physical vitality and balance, while wealth stones Lemon Citrine, Pyrite, and Green Aventurine actively attract abundance and career success. Finally, Rose Quartz and Blood Amber cultivate love, compassion, and harmonious family relationships to complete its holistic energy.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785989771586_i2xie_img_2482.jpeg"
+      ],
+      "sizes": [
+        "17cm",
+        "18cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 0,
+      "saleUntil": ""
+    },
+    {
+      "id": "yellow-jade",
+      "name": "Yellow Jade",
+      "price": 480,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 2,
+      "isNew": true,
+      "createdAt": 1786610648804,
+      "description": "Yellow jade is widely believed to attract good fortune, wealth, and positive energy while dispelling negativity. Metaphysically associated with the solar plexus chakra, it helps boost self-confidence, personal power, and emotional stability. Additionally, practitioners believe it promotes digestive health, vitality, and a sense of inner harmony.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786610564241_brz1f_img_2812.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786610564378_j4hxd_img_2815.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786610564237_nowpz_img_2813.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786610564327_bidrt_img_2814.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "labradorite-cube-2",
+      "name": "Labradorite Cube 2",
+      "price": 880,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785898926927,
+      "description": "Labradorite is celebrated as a stone of transformation and magic that enhances intuition, spiritual awareness, and psychic abilities. It creates a protective barrier around your aura to shield against negative energies and prevent energy leaks throughout the day. Additionally, it helps banish fears, insecurity, and mental chatter while boosting perseverance and self-trust during periods of change.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898920145_v0hym_img_2183.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898920188_fllaj_img_2184.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898920081_v1yrx_img_2185.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898920082_xkfkh_img_2182.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "7mm+",
+        "8mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "peach-sunstone",
+      "name": "Peach Sunstone",
+      "price": 430,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785899474454,
+      "description": "Peach Sunstone is a stone of joy and vital energy that boosts confidence, optimism, and self-worth by clearing self-doubt. It nurtures warm, compassionate leadership and helps heal emotional wounds around intimacy, passion, and personal power. Additionally, its radiant energy stimulates the Sacral and Solar Plexus chakras, sparking creative inspiration and enthusiasm for new life endeavors.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899430636_lwf8h_img_2236.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899430735_tl4bm_img_2238.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899430634_f3saf_img_2239.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899430697_j7azh_img_2237.jpeg"
+      ],
+      "sizes": [
+        "15cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "moonstone-1",
+      "name": "Moonstone 1",
+      "price": 420,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785899614958,
+      "description": "Stone size: 5mm+\nGrey Moonstone is a powerful stone of mystery, inner vision, and unseen realms that deepens intuition and psychic perception beyond ordinary awareness. Known as the \"New Moon Stone,\" it carries strong grounding energies that help stabilize unpredictable emotions and clear mental confusion during periods of transformation. Additionally, it aids in piercing through illusions, allowing you to see the true nature of situations, underlying motivations, and subconscious patterns.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899496083_agie4_img_2232.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899496085_0yhp0_img_2235.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899496192_v15a7_img_2233.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899496152_wdjv7_img_2234.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "labradorite-6",
+      "name": "Labradorite 6",
+      "price": 420,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 3,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785899296869,
+      "description": "Stone sise: 4mm+\nLabradorite is celebrated as a stone of transformation and magic that enhances intuition, spiritual awareness, and psychic abilities. It creates a protective barrier around your aura to shield against negative energies and prevent energy leaks throughout the day. Additionally, it helps banish fears, insecurity, and mental chatter while boosting perseverance and self-trust during periods of change.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899212093_gydtz_img_2174.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899212192_r5c2t_img_2177.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899212153_t145z_img_2175.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899212091_ujpk7_img_2176.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "white-moonstone",
+      "name": "White Moonstone",
+      "price": 1300,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785899709284,
+      "description": "White Moonstone carries strong feminine lunar energy that promotes new beginnings, emotional balance, and spiritual growth. It acts as a powerful amplifier for intuition, clarifying dreams and heightening psychic sensitivity while soothing emotional instability and stress. Additionally, it stimulates the Crown Chakra to align your spiritual mind, helping you embrace life's natural cycles with grace and mental clarity.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899631757_b9ngo_img_2228.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899631865_77pao_img_2230.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899631754_gp6p2_img_2231.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899631822_9zmkz_img_2229.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "labradorite-5",
+      "name": "Labradorite 5",
+      "price": 600,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 5,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785899094984,
+      "description": "Stone size: 5mm+\nLabradorite is celebrated as a stone of transformation and magic that enhances intuition, spiritual awareness, and psychic abilities. It creates a protective barrier around your aura to shield against negative energies and prevent energy leaks throughout the day. Additionally, it helps banish fears, insecurity, and mental chatter while boosting perseverance and self-trust during periods of change.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898993944_h2e1i_img_2170.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898994055_9ed4z_img_2173.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898993943_kqsrg_img_2172.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898994012_nh8xe_img_2171.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "colorful-moonstone-3",
+      "name": "Colorful Moonstone 3",
+      "price": 680,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785900714803,
+      "description": "Colorful or Rainbow Moonstone acts as a master stone of holistic healing, harmonizing all seven chakras to align your physical, emotional, and spiritual bodies. It offers powerful psychic protection by diffusing negative energies and aura leaks while bringing mental clarity during intense life transitions. Additionally, its vibrant spectrum of colors sparks creative expression, enhances deep intuition, and instills a sense of joyful vitality and hope.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900669798_m28hs_img_2216.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900669864_vi2q0_img_2217.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900669800_bd6q1_img_2219.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900669906_6nflj_img_2218.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "colorful-moonstone",
+      "name": "Colorful Moonstone",
+      "price": 450,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 3,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785901046792,
+      "description": "Colorful or Rainbow Moonstone acts as a master stone of holistic healing, harmonizing all seven chakras to align your physical, emotional, and spiritual bodies. It offers powerful psychic protection by diffusing negative energies and aura leaks while bringing mental clarity during intense life transitions. Additionally, its vibrant spectrum of colors sparks creative expression, enhances deep intuition, and instills a sense of joyful vitality and hope.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900983875_tiqpi_img_2220.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900983863_9qjjc_img_2223.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900984015_1kid1_img_2222.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900984013_bjw9n_img_2221.jpeg"
+      ],
+      "sizes": [
+        "14cm",
+        "15cm",
+        "16cm",
+        "17cm",
+        "18cm",
+        "19cm",
+        "20cm"
+      ],
+      "stoneSizes": [
+        "8mm+"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "green-moonstone",
+      "name": "Green Moonstone",
+      "price": 1380,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785899828965,
+      "description": "Green Moonstone, also known as Garnierite, combines intuitive lunar energy with the nurturing power of the Earth to support emotional healing, compassion, and personal growth. Strongly connected to the Heart Chakra, it helps soothe heavy emotions like grief, anxiety, and stress while fostering self-love and unconditional acceptance. Additionally, it aids in aligning your heart's desires with the natural flow of life, making it a wonderful stone for manifesting prosperity and gentle life transitions.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899783526_deppi_img_2204.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899783592_1kkfu_img_2205.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899783524_dx6j1_img_2207.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899783635_5i22u_img_2206.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "11mm+"
+      ],
+      "salePercentage": 18,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "colorful-moonstone-2",
+      "name": "Colorful Moonstone 2",
+      "price": 600,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785900643128,
+      "description": "Colorful or Rainbow Moonstone acts as a master stone of holistic healing, harmonizing all seven chakras to align your physical, emotional, and spiritual bodies. It offers powerful psychic protection by diffusing negative energies and aura leaks while bringing mental clarity during intense life transitions. Additionally, its vibrant spectrum of colors sparks creative expression, enhances deep intuition, and instills a sense of joyful vitality and hope.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900603828_pgxq6_img_2212.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900603967_fri2u_img_2214.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900603819_aq4hf_img_2215.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900603965_i5afu_img_2213.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "colorful-moonstone-1",
+      "name": "Colorful Moonstone 1",
+      "price": 1400,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785899936443,
+      "description": "Colorful or Rainbow Moonstone acts as a master stone of holistic healing, harmonizing all seven chakras to align your physical, emotional, and spiritual bodies. It offers powerful psychic protection by diffusing negative energies and aura leaks while bringing mental clarity during intense life transitions. Additionally, its vibrant spectrum of colors sparks creative expression, enhances deep intuition, and instills a sense of joyful vitality and hope.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899853821_x36dq_img_2208.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899853933_z67px_img_2209.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899853819_u8ybg_img_2211.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785899853891_5ej2g_img_2210.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "14mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "colorful-moonstone-5",
+      "name": "Colorful Moonstone 5",
+      "price": 900,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785901127272,
+      "description": "Colorful or Rainbow Moonstone acts as a master stone of holistic healing, harmonizing all seven chakras to align your physical, emotional, and spiritual bodies. It offers powerful psychic protection by diffusing negative energies and aura leaks while bringing mental clarity during intense life transitions. Additionally, its vibrant spectrum of colors sparks creative expression, enhances deep intuition, and instills a sense of joyful vitality and hope.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785901095805_wud3w_img_2216.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785901095808_pu3xo_img_2217.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785901095857_dtwo1_img_2218.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785901095807_naeug_img_2219.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "10mm"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "colorful-moonstone-4",
+      "name": "Colorful Moonstone 4",
+      "price": 480,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 3,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785901046792,
+      "description": "Colorful or Rainbow Moonstone acts as a master stone of holistic healing, harmonizing all seven chakras to align your physical, emotional, and spiritual bodies. It offers powerful psychic protection by diffusing negative energies and aura leaks while bringing mental clarity during intense life transitions. Additionally, its vibrant spectrum of colors sparks creative expression, enhances deep intuition, and instills a sense of joyful vitality and hope.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900983875_tiqpi_img_2220.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900983863_9qjjc_img_2223.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900984015_1kid1_img_2222.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785900984013_bjw9n_img_2221.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "8mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "strawberry-quartz",
+      "name": "Strawberry Quartz",
+      "price": 590,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 5,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785903638703,
+      "description": "Strawberry Quartz is a high-vibrational stone of universal love, self-discovery, and gratitude that radiates gentle, uplifting energies throughout your heart chakra. It helps dissolve self-imposed limitations, fear, and emotional blockages, encouraging a peaceful state of mind and deeper appreciation for life's blessings. Additionally, it aids in clarifying personal intentions and uncovering your true purpose, guiding you to live authentically and act with genuine compassion.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785903541368_g3y07_img_2186.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785903541371_y2erp_img_2189.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785903541370_q597d_img_2188.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785903541410_p6zoz_img_2187.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "carnelian-chunky-xxl",
+      "name": "Carnelian (Chunky XXL)",
+      "price": 2100,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785802250837,
+      "description": "Stone Size: 20mm+\nRed carnelian is widely believed to boost vitality, motivation, and physical energy while stimulating creativity and self-confidence. Wearing this vibrant stone can also help dissolve fear and self-doubt, empowering you to take bold, decisive action toward your goals.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785802096555_cr4gy_img_1396.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785802096552_89f61_img_1399.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785802096617_idrv0_img_1400.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785802096655_y1rzd_img_1398.jpeg"
+      ],
+      "sizes": [
+        "18cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": ""
+    },
+    {
+      "id": "labradorite-cube-1",
+      "name": "Labradorite Cube 1",
+      "price": 650,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785898806527,
+      "description": "Labradorite is celebrated as a stone of transformation and magic that enhances intuition, spiritual awareness, and psychic abilities. It creates a protective barrier around your aura to shield against negative energies and prevent energy leaks throughout the day. Additionally, it helps banish fears, insecurity, and mental chatter while boosting perseverance and self-trust during periods of change.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898748807_i13o9_img_2178.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898748850_uijgj_img_2181.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898748809_ak10h_img_2179.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898748810_0xp8u_img_2180.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "7mm+"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "the-wealth-loop",
+      "name": "The Wealth Loop",
+      "price": 450,
+      "category": "personalized",
+      "featured": false,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785905048230,
+      "description": "This combination forms an ultimate wealth and good fortune talisman by pairing Green Aventurine (the \"Stone of Opportunity\") with Citrine (the \"Merchant's Stone of Abundance\"). The Green Aventurine Lulutong (road-clearing barrel charm) works specifically to remove obstacles, smooth out life transitions, and ensure luck flows to you continuously from all directions. Together, these stones harmonize the Heart and Solar Plexus chakras, boosting your personal confidence and attracting new financial opportunities, career growth, and overall prosperity.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785904957401_rc4sv_img_2241.jpeg"
+      ],
+      "sizes": [
+        "17cm"
+      ],
+      "stoneSizes": [
+        "10mm+",
+        "Other Sizes"
+      ],
+      "salePercentage": 0,
+      "saleUntil": ""
+    },
+    {
+      "id": "cinnabar-coin-carving-lucky-turn",
+      "name": "Cinnabar (Coin Carving Lucky Turn)",
+      "price": 800,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785917991888,
+      "description": "In Feng Shui traditions, a carved cinnabar lucky turn coin acts as a powerful protector, utilizing cinnabar's strong Yang energy to dispel negative forces and shield the wearer from bad luck. Its spinning or round coin design symbolizes continuous wealth flow and the turning around of bad fortune into prosperity. Additionally, the vibrant red mineral is believed to boost personal vitality, calm anxious thoughts, and attract supportive opportunities into your life.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785917968408_mptv1_img_2295.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785917968490_9y66z_img_2297.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785917968397_60zs3_img_2298.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785917968407_6eslp_img_2296.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "11mm+"
+      ],
+      "salePercentage": 25,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "cinnabar-with-5-gods-of-wealth",
+      "name": "Cinnabar (with 5 Gods of Wealth)",
+      "price": 750,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785918112682,
+      "description": "Carving the Five Gods of Wealth (Wu Lu Cai Shen) into cinnabar creates a powerful talisman designed to attract prosperity, income, and abundance from all five cardinal directions (East, West, South, North, and Center). Cinnabar’s intense, high-vibration Yang energy synergizes with the deities to ward off negative chi, financial loss, and ill fortune that could hinder your success. Wearing or carrying this piece helps enhance career success, business opportunities, and overall vitality while ensuring financial stability and good luck wherever you go.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918014203_shcap_img_2291.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918014199_gksg7_img_2293.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918014201_x6su7_img_2292.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918014248_se2c1_img_2294.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "12mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "red-jasper-cube",
+      "name": "Red Jasper Cube",
+      "price": 350,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785918205376,
+      "description": "Known as a stone of supreme nurture and stability, red jasper deeply anchors your grounding energy to the root chakra, enhancing emotional balance and security. It provides steady, continuous physical stamina and motivation to help you overcome procrastination and tackle challenging tasks with resilience. Additionally, this fiery mineral neutralizes environmental radiation and electromagnetic smog while strengthening your personal boundaries against negative influences.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918129518_dm32b_img_2287.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918129581_1w98u_img_2288.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918129515_xpc6a_img_2289.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918129622_yo2tr_img_2290.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "red-tai-sui",
+      "name": "Red Tai Sui",
+      "price": 780,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785918892090,
+      "description": "Wearing a red Tai Sui crystal bracelet helps appease the Grand Duke Jupiter (Tai Sui), safeguarding zodiac signs that conflict with the year's energy against major obstacles, accidents, and financial loss. The vibrant red crystal amplifies powerful Yang energy to neutralize negative influences, evil spirits, and harmful interpersonal friction. By promoting inner balance and protective harmony, this talisman transforms potential misfortune into smooth sailing, peace, and steady good fortune throughout the year.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918751995_4cg3e_img_2279.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918752101_aky8e_img_2281.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918752057_pdq0y_img_2280.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918751993_s6hjq_img_2282.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm",
+        "18cm"
+      ],
+      "stoneSizes": [
+        "8mm"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "red-coral-1",
+      "name": "Red Coral 1",
+      "price": 250,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785919364269,
+      "description": "Associated with the fiery energy of Mars, red coral boosts physical stamina, determination, and raw courage to help you overcome obstacles and defeat competition. It instills self-confidence, strong leadership skills, and emotional resilience while helping to clear mental hesitation, anger, and fear. Additionally, this organic gemstone is traditionally believed to invigorate physical vitality, support healthy blood circulation, and act as a shield against evil eye and negative energies.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919133745_aubvx_img_2275.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919133758_8mwne_img_2278.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919133755_ty9d4_img_2276.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919133817_d4xb3_img_2277.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "8mm+"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "moonga-1",
+      "name": "Moonga 1",
+      "price": 250,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785919645453,
+      "description": "Combining red coral with kiwi jasper merges intense, active passion with a soothing, nurturing earth energy to create a perfectly balanced mind-body synergy. Red coral provides the fierce courage, physical vitality, and drive needed to take bold action, while kiwi jasper softens burn-out by promoting emotional harmony and stress relief. Together, this dynamic pairing helps you overcome obstacles with confidence while staying grounded, calm, and emotionally resilient under pressure.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919461424_dljgm_img_2272.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919461426_0je7a_img_2274.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919461465_cjoki_img_2273.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "6mm+"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "moonga-2",
+      "name": "Moonga 2",
+      "price": 250,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785919761675,
+      "description": "Combining red coral with kiwi jasper merges intense, active passion with a soothing, nurturing earth energy to create a perfectly balanced mind-body synergy. Red coral provides the fierce courage, physical vitality, and drive needed to take bold action, while kiwi jasper softens burn-out by promoting emotional harmony and stress relief. Together, this dynamic pairing helps you overcome obstacles with confidence while staying grounded, calm, and emotionally resilient under pressure.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919734791_z9ms9_img_2268.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919734840_0q7ry_img_2270.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919734794_m698m_img_2269.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785919734795_ned7t_img_2271.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "6mm+"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "nanhong-1",
+      "name": "Nanhong 1",
+      "price": 380,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 5,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785920136024,
+      "description": "Red Nanhong agate (Southern Red Agate) radiates powerful Yang energy that purifies negative vibes, guards against ill intent, and attracts good fortune and wealth. Its deep, vibrant red hue stimulates blood circulation, restores physical stamina, and fosters deep emotional composure during times of stress. Additionally, this prized stone aligns with the root and sacral chakras, igniting personal passion, self-confidence, and creative drive to help you manifest success.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920087004_tmpcf_img_2256.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920087006_9w4n2_img_2257.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920087046_d7cc6_img_2258.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 10,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "nanhong-2",
+      "name": "Nanhong 2",
+      "price": 880,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785920490837,
+      "description": "Red Nanhong agate (Southern Red Agate) radiates powerful Yang energy that purifies negative vibes, guards against ill intent, and attracts good fortune and wealth. Its deep, vibrant red hue stimulates blood circulation, restores physical stamina, and fosters deep emotional composure during times of stress. Additionally, this prized stone aligns with the root and sacral chakras, igniting personal passion, self-confidence, and creative drive to help you manifest success.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920453830_bf0oq_img_2252.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920453950_1zzqx_img_2255.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920453825_hummz_img_2254.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920453902_03ykj_img_2253.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "13mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "labradorite-7",
+      "name": "Labradorite 7",
+      "price": 630,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785920728552,
+      "description": "Renowned as a stone of transformation and magic, labradorite awakens your inner intuition and sharpens psychic awareness. It creates a powerful protective shield around your aura, deflecting negative energies and preventing energy drains from those around you. Additionally, this iridescent stone banishes insecurity, calms an overactive mind, and inspires bold self-confidence during periods of change.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920650390_sqblw_img_2300.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920650438_kw41s_img_2302.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920650387_4kdej_img_2301.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785920650389_jym33_img_2303.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "11mm+"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "blue-amber-1",
+      "name": "Blue Amber 1",
+      "price": 280,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 4,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785923133043,
+      "description": "Size: 5mm+\nBlue amber is highly prized in fine jewelry and lapidary art because it offers two striking looks in one stone, shifting seamlessly from a warm golden-yellow indoors to an iridescent neon blue under sunlight or UV light. Beyond its unique aesthetic appeal, genuine blue amber is exceptionally rare and holds immense geological value, often containing ancient plant material or insect inclusions fossilized millions of years ago.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923079556_43l37_img_2304.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923079539_cnt8g_img_2305.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923079554_zl6wm_img_2306.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923112084_n567d_img_2367.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "blood-amber-2",
+      "name": "Blood Amber 2",
+      "price": 480,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785923663944,
+      "description": "Blood amber crystal bracelets carry rich, deep reddish-brown tones highly valued for grounding volatile emotions and fostering deep inner courage. Worn directly against the skin, the fossilized resin warms to release natural succinic acid, which holistic traditions associate with boosting physical vitality, easing joint inflammation, and improving circulation. Additionally, its intense crimson hue acts as a powerful protector against negative energies, making it a favorite tool for grounding during times of stress.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923605782_ff8og_img_2314.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923605714_2dgf9_img_2363.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923605716_gwmzq_img_2315.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923605824_f2t4u_img_2316.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "12mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "blood-amber-3",
+      "name": "Blood Amber 3",
+      "price": 350,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785923748511,
+      "description": "Blood amber crystal bracelets carry rich, deep reddish-brown tones highly valued for grounding volatile emotions and fostering deep inner courage. Worn directly against the skin, the fossilized resin warms to release natural succinic acid, which holistic traditions associate with boosting physical vitality, easing joint inflammation, and improving circulation. Additionally, its intense crimson hue acts as a powerful protector against negative energies, making it a favorite tool for grounding during times of stress.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923688438_s5lwl_img_2317.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923688487_84byd_img_2319.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923688435_rl6d0_img_2318.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923688437_crzyx_img_2365.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "7mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "amber-mix-color",
+      "name": "Amber Mix Color",
+      "price": 550,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785923876840,
+      "description": "A mixed color amber crystal bracelet combines the distinct energies of different amber varieties—such as yellow, green, and blood amber—to provide comprehensive emotional balance and total chakra alignment. Worn against the skin, the multi-hued fossilized resin releases natural succinic acid, helping to reduce stress, soothe inflammation, and boost daily energy levels. Visually dynamic and versatile, it serves as an uplifting daily reminder of personal transformation, harmony, and creative vitality.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923778477_ypq4s_img_2320.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923778475_kf91t_img_2321.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923778478_9wejl_img_2366.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923778523_mfn5y_img_2322.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "12mm"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "blood-amber-abacus",
+      "name": "Blood Amber (Abacus)",
+      "price": 880,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785923983678,
+      "description": "Blood amber crystal bracelets carry rich, deep reddish-brown tones highly valued for grounding volatile emotions and fostering deep inner courage. Worn directly against the skin, the fossilized resin warms to release natural succinic acid, which holistic traditions associate with boosting physical vitality, easing joint inflammation, and improving circulation. Additionally, its intense crimson hue acts as a powerful protector against negative energies, making it a favorite tool for grounding during times of stress.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923900562_dr4fo_img_2323.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923900605_cu9rh_img_2326.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923900489_63t0y_img_2362.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785923900491_mqxvc_img_2324.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "14mm+"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "mix-amber-with-hamsa-hand",
+      "name": "Mix Amber (with Hamsa Hand)",
+      "price": 480,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785924130910,
+      "description": "Combining the vibrant energies of blue and blood amber with the protective Hamsa hand creates a powerful dual shield against negativity while grounding your emotions and instilling deep courage. Worn against the skin, the multi-hued fossilized resin warms to release natural succinic acid, helping to ease physical tension, boost vitality, and reduce everyday stress. Visually striking with its shifting blue fluorescence and deep crimson hues, this bracelet serves as a symbolic talisman for attracting good fortune, spiritual peace, and emotional balance.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924011876_dainb_img_2330.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924011873_ml7sd_img_2331.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924011917_byf23_img_2332.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924026056_zcmpl_img_2364.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "amber-soft-bangle-mix-color",
+      "name": "Amber Soft Bangle (Mix Color)",
+      "price": 680,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785924241091,
+      "description": "A mixed color amber crystal bracelet combines the distinct energies of different amber varieties—such as yellow, green, and blood amber—to provide comprehensive emotional balance and total chakra alignment. Worn against the skin, the multi-hued fossilized resin releases natural succinic acid, helping to reduce stress, soothe inflammation, and boost daily energy levels. Visually dynamic and versatile, it serves as an uplifting daily reminder of personal transformation, harmony, and creative vitality.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924165792_33w7j_img_2333.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924165716_8k5ag_img_2359.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924165719_f7n5e_img_2334.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924165833_5skx9_img_2336.jpeg"
+      ],
+      "sizes": [
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 25,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "flower-amber-soft-bangle",
+      "name": "Flower Amber Soft Bangle",
+      "price": 600,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785924318668,
+      "description": "",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924304693_185e8_img_2337.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924304738_ul96x_img_2340.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924304694_9thkl_img_2357.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924304691_32toj_img_2338.jpeg"
+      ],
+      "sizes": [
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 25,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "blood-amber-soft-bangle",
+      "name": "Blood Amber Soft Bangle",
+      "price": 680,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785924381778,
+      "description": "Blood amber crystal bracelets carry rich, deep reddish-brown tones highly valued for grounding volatile emotions and fostering deep inner courage. Worn directly against the skin, the fossilized resin warms to release natural succinic acid, which holistic traditions associate with boosting physical vitality, easing joint inflammation, and improving circulation. Additionally, its intense crimson hue acts as a powerful protector against negative energies, making it a favorite tool for grounding during times of stress.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924336321_ow9qf_img_2341.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924336318_02ilh_img_2343.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924336319_7uz7w_img_2355.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924336370_r909n_img_2344.jpeg"
+      ],
+      "sizes": [
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 25,
+      "saleUntil": ""
+    },
+    {
+      "id": "blue-amber-with-carvings",
+      "name": "Blue Amber (with Carvings)",
+      "price": 1200,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785924506174,
+      "description": "Size: 15mm+ \nBlue amber is highly prized in fine jewelry and lapidary art because it offers two striking looks in one stone, shifting seamlessly from a warm golden-yellow indoors to an iridescent neon blue under sunlight or UV light. Beyond its unique aesthetic appeal, genuine blue amber is exceptionally rare and holds immense geological value, often containing ancient plant material or insect inclusions fossilized millions of years ago.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924418027_l3mvm_img_2349.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924417948_k1rla_img_2351.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924417947_s3tsh_img_2353.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924418068_suysd_img_2352.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924417944_wphm3_img_2350.jpeg"
+      ],
+      "sizes": [
+        "19cm",
+        "18cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 40,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "amber-with-carvings-2",
+      "name": "Amber with Carvings 2",
+      "price": 1400,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785924649059,
+      "description": "Size: 14mm+\nThis rare variation—often referred to as Sumatran Red Blue Amber or Burmitemis scent—combines deep crimson hues that fluoresce a vibrant blue under sunlight with a natural, pine-resinous aroma that releases gentle succinic acid to ease stress and promote deep relaxation. Symbolically, wearing this fragrant, dual-color fossilized resin serves as a grounding talisman for emotional balance, boosting personal vitality while surrounding you with a calming, natural scent.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924624961_7cano_img_2345.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924624884_awy9f_img_2354.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924625005_2ua4o_img_2348.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924624882_701bt_img_2347.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785924624880_j9pgq_img_2346.jpeg"
+      ],
+      "sizes": [
+        "17cm",
+        "18cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 40,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "labradorite-3",
+      "name": "Labradorite 3",
+      "price": 1500,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785898580411,
+      "description": "Labradorite is celebrated as a stone of transformation and magic that enhances intuition, spiritual awareness, and psychic abilities. It creates a protective barrier around your aura to shield against negative energies and prevent energy leaks throughout the day. Additionally, it helps banish fears, insecurity, and mental chatter while boosting perseverance and self-trust during periods of change.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898485847_2g0qs_img_2200.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898485801_b0mge_img_2202.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898485802_l891o_img_2201.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785898485799_rpn43_img_2199.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "13mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "the-flame-of-courage",
+      "name": "The Flame of Courage",
+      "price": 850,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785977386655,
+      "description": "This combination creates a powerful energy shield that grounds your spirit with Black Onyx while shielding you from negative external influences. Red Carnelian and the Red Jasper heart stimulate your root and sacral chakras to boost physical vitality, passion, and emotional courage. Clear Quartz acts as a master amplifier, magnifying the protective and energizing properties of all the surrounding stones to maintain total energetic balance.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785977136245_h2mxy_img_2399.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785977136072_sk299_img_2401.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785977136247_tc9ce_img_2402.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785977136088_dzhal_img_2400.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "18cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "red-moss-agate",
+      "name": "Red Moss Agate",
+      "price": 2300,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785918614339,
+      "description": "Red moss agate combines deep, nurturing earth energy with vibrant fire energy, effectively grounding the root chakra while reigniting personal passion and motivation. It balances volatile emotions and clears mental fatigue, helping you stay patient and practical during times of stress. Additionally, this unique stone is thought to stimulate physical vitality, enhance circulation, and attract steady growth and abundance into new ventures.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918525357_fhq38_img_2283.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918525405_toz60_img_2285.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918525354_il6cd_img_2284.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785918525359_1mev6_img_2286.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm",
+        "18cm"
+      ],
+      "stoneSizes": [
+        "12mm+"
+      ],
+      "salePercentage": 0,
+      "saleUntil": ""
+    },
+    {
+      "id": "the-manifestor-s-pulse",
+      "name": "The Manifestor’s Pulse",
+      "price": 600,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1785992112055,
+      "description": "",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785992090017_6h5gt_img_2396.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785992090067_bucmh_img_2398.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785992090019_is9kj_img_2397.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": ""
+    },
+    {
+      "id": "raw-harmony",
+      "name": "Raw Harmony",
+      "price": 580,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786017919561,
+      "description": "Amethyst soothes stress, promotes mental clarity, and supports emotional balance by easing anxiety and restful sleep. Clear quartz acts as an ultimate energy amplifier, enhancing the natural protective properties of amethyst while clearing negative influences from your environment. Together in a freeform bracelet, they work synergistically to balance your chakras, sharpen intuition, and keep your personal energy grounded yet elevated throughout the day.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017759700_5s5hh_img_2390.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017759687_p82hw_img_2391.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017759854_h9snq_img_2392.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017759929_uwce8_img_2393.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017759855_ilwma_img_2394.jpeg"
+      ],
+      "sizes": [
+        "14cm",
+        "16cm",
+        "17cm",
+        "18cm",
+        "19cm",
+        "20cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "peridot-1",
+      "name": "Peridot 1",
+      "price": 360,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 0,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786018036289,
+      "description": "Stone size: 4mm+\nPeridot, often called the \"stone of compassion,\" helps dissolve emotional burdens, resentment, and stress to promote deep emotional healing. Its bright green energy stimulates the solar plexus and heart chakras, boosting confidence, personal power, and abundance. By repelling negative energies and calming nighttime anxieties, peridot fosters psychological balance and encourages personal growth.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017966895_8ns84_img_2475.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017966939_mfz8s_img_2477.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017966811_78dgv_img_2478.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786017966814_ayplx_img_2476.jpeg"
+      ],
+      "sizes": [
+        "14cm",
+        "15cm",
+        "16cm",
+        "17cm",
+        "18cm",
+        "19cm",
+        "20cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "malachite-barrel",
+      "name": "Malachite (Barrel)",
+      "price": 480,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786018167012,
+      "description": "Stone size: 4mm+\nKnown as the \"Stone of Transformation,\" malachite absorbs negative energies and pollutants while clearing and balancing the heart and throat chakras. Its powerful protective energy helps break unwanted patterns, releases deep-seated emotional trauma, and encourages risk-taking and positive change. Additionally, malachite acts as an energetic shield, boosting personal willpower and drawing financial prosperity and success into your life.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018060341_kw1zi_img_2471.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018060265_etadx_img_2472.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018060386_tk4ew_img_2473.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018060268_yn93a_img_2474.jpeg"
+      ],
+      "sizes": [
+        "18cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "que-sera-1",
+      "name": "Que Sera 1",
+      "price": 280,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786018280892,
+      "description": "Que Sera stone is a powerful high-vibration crystal that lifts your mood, releases stress, and restores your overall vitality. It acts as an energetic shield against electromagnetic radiation and negative ambient influences, keeping your personal field grounded and protected. By harmonizing all chakras simultaneously, it sharpens your intuition and empowers you to make confident decisions aligned with your higher self.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018196604_7sq6q_img_2453.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018196649_aqp1e_img_2455.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018196600_d2cbu_img_2454.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018196603_r8ijm_img_2456.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "6mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "que-sera-2",
+      "name": "Que Sera 2",
+      "price": 430,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786018357125,
+      "description": "Que Sera stone is a powerful high-vibration crystal that lifts your mood, releases stress, and restores your overall vitality. It acts as an energetic shield against electromagnetic radiation and negative ambient influences, keeping your personal field grounded and protected. By harmonizing all chakras simultaneously, it sharpens your intuition and empowers you to make confident decisions aligned with your higher self.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018336910_1ejtr_img_2449.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018336909_66xw7_img_2452.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018336950_c5xw2_img_2451.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018336907_q9gqw_img_2450.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "8mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "que-sera-3",
+      "name": "Que Sera 3",
+      "price": 480,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786018435180,
+      "description": "Que Sera stone is a powerful high-vibration crystal that lifts your mood, releases stress, and restores your overall vitality. It acts as an energetic shield against electromagnetic radiation and negative ambient influences, keeping your personal field grounded and protected. By harmonizing all chakras simultaneously, it sharpens your intuition and empowers you to make confident decisions aligned with your higher self.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018417111_d4iy2_img_2445.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018417110_qmzdn_img_2448.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018417157_z5m60_img_2447.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018417108_g8ie6_img_2446.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "african-bloodstone",
+      "name": "African Bloodstone",
+      "price": 530,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786018556255,
+      "description": "African Bloodstone—a dark green chalcedony with rich red jasper inclusions—is a powerful grounding stone that purifies your energy field and enhances physical vitality. It stimulates the root and heart chakras, boosting courage, emotional resilience, and mental clarity during stressful times or major transitions. Additionally, it acts as a protective shield, warding off negative influences while revitalizing the mind and body for peak endurance.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018481543_5bq4w_img_2442.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018481584_z70on_img_2444.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018481541_mois1_img_2443.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "10mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "dragon-bloodstone",
+      "name": "Dragon Bloodstone",
+      "price": 530,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786018616898,
+      "description": "",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018579521_1gcoc_img_2438.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018579569_drm8m_img_2440.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018579519_tvtlq_img_2439.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018579517_sfo1x_img_2441.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "green-agate",
+      "name": "Green Agate",
+      "price": 430,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786018716501,
+      "description": "Green agate is a powerful stone of balance and growth that soothes emotional distress, eases anger, and restores harmony to the heart chakra. It grounds erratic energy, balances yin and yang dynamics, and enhances mental stability to help you make clear, thoughtful decisions. Additionally, it fosters physical vitality, supports overall bodily healing, and serves as an energetic magnet for abundance and continuous personal development.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018636697_9d0xr_img_2429.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018636745_q8t98_img_2431.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018636695_j736k_img_2430.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786018636699_d56rp_img_2432.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "green-phantom-1",
+      "name": "Green Phantom 1",
+      "price": 430,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786019479778,
+      "description": "Green Phantom Quartz is a premier stone for wealth and career advancement, attracting financial luck and overcoming professional plateaus. Its green chlorite inclusions clear past heartbreak and emotional toxicity, opening the heart chakra to compassion and personal growth. Additionally, it acts as a powerful energetic detoxifier, boosting physical vitality and helping you break through stagnant life patterns.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019409316_r64me_img_2421.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019409242_7ppe0_img_2422.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019409245_gkm1y_img_2423.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019409358_ws1iq_img_2424.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "8mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "green-phantom-2",
+      "name": "Green Phantom 2",
+      "price": 580,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786019563903,
+      "description": "Green Phantom Quartz is a premier stone for wealth and career advancement, attracting financial luck and overcoming professional plateaus. Its green chlorite inclusions clear past heartbreak and emotional toxicity, opening the heart chakra to compassion and personal growth. Additionally, it acts as a powerful energetic detoxifier, boosting physical vitality and helping you break through stagnant life patterns.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019517455_agzqu_img_2415.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019517450_m79l2_img_2418.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019517504_tc5yd_img_2417.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019517453_ma2cg_img_2420.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "green-phantom-3",
+      "name": "Green Phantom 3",
+      "price": 2800,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786019670171,
+      "description": "Green Phantom Quartz is a premier stone for wealth and career advancement, attracting financial luck and overcoming professional plateaus. Its green chlorite inclusions clear past heartbreak and emotional toxicity, opening the heart chakra to compassion and personal growth. Additionally, it acts as a powerful energetic detoxifier, boosting physical vitality and helping you break through stagnant life patterns.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019594429_tksj9_img_2410.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019594478_3xj18_img_2413.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019594425_0eknz_img_2412.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019594428_g0wik_img_2411.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "ocean-jasper-1",
+      "name": "Ocean Jasper 1",
+      "price": 780,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786019788539,
+      "description": "Ocean Jasper is a deeply soothing stone that releases accumulated stress, lifts low spirits, and encourages a joyful, positive outlook on life. Associated with the solar plexus and heart chakras, it fosters patience, emotional resilience, and clearer communication of your true feelings. Additionally, its circular orbicular patterns help release toxic emotions and past trauma, allowing circular or stagnant energy to flow freely again.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019713556_2ec68_img_2433.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019713600_brx30_img_2436.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019713483_o477n_img_2437.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786019713478_7bxkf_img_2435.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "11mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "serenity-shield",
+      "name": "Serenity Shield",
+      "price": 750,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1785989619788,
+      "description": "Anchor energy and peace for a Pisces with Aquamarine at the center, which enhances intuition, calms anxiety, and balances emotions. Combined with Pyrite, Lemon Citrine, Green Aventurine, and Carnelian, this bracelet actively attracts wealth, success, and career motivation. Meanwhile, Rose Quartz and Amazonite foster love and open communication, while Clear Quartz, Que Sera, Watermelon Tourmaline, Amber, the Evil Eye, and the Hamsa Hand protect physical health and keep the family safe from negative energies.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1785989498811_tk9w3_img_2492.jpeg"
+      ],
+      "sizes": [
+        "17cm",
+        "18cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 0,
+      "saleUntil": ""
+    },
+    {
+      "id": "uruguay-amethyts-dark",
+      "name": "Uruguay Amethyts (Dark)",
+      "price": 2100,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 4,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786609565618,
+      "description": "Renowned for its rare, highly saturated deep-violet hue, Uruguayan amethyst is widely considered one of the highest-quality varieties of amethyst in the world. Metaphysically, it is prized as a stone of high-vibrational spiritual protection, helping to deepen meditation and activate the crown and third-eye chakras. It is also believed to promote profound mental clarity and emotional tranquility, making it a popular choice for relieving stress, anxiety, and insomnia.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609504768_p7qn1_img_2824.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609504770_ajz50_img_2826.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609504550_g0zg7_img_2827.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609504527_5wzlw_img_2825.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "9mm+"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "rose-quartz-1",
+      "name": "Rose Quartz 1",
+      "price": 480,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 7,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786609659087,
+      "description": "Known as the ultimate stone of universal love, rose quartz is celebrated for its ability to open and heal the heart chakra. Metaphysically, it fosters deep emotional healing, self-compassion, and unconditional love by dissolving resentment and past emotional trauma. It is also believed to attract harmonious relationships while promoting inner peace, emotional balance, and stress relief.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609597782_74wvq_img_2828.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609597787_hug12_img_2829.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609597834_pkevq_img_2831.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609597790_ai7kw_img_2830.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "prehnite",
+      "name": "Prehnite",
+      "price": 680,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786610537816,
+      "description": "Known as the \"stone of unconditional love,\" prehnite is believed to calm the mind, relieve deep-seated fears, and foster emotional harmony and inner peace. Metaphysically, it is also thought to enhance intuition, aid visualization, and strengthen the connection between the heart and solar plexus chakras.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609853266_ru8co_img_2816.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609853352_c8194_img_2817.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609853270_oq6xc_img_2819.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609853398_ipl4w_img_2818.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "garnet",
+      "name": "Garnet",
+      "price": 1200,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786609826587,
+      "description": "Garnet is a powerful grounding and energizing stone that stimulates the root chakra, revitalizing physical vitality, strength, and endurance. Metaphysically, it fosters passion, emotional stability, and unwavering commitment, helping to clear unconscious blockages and manifest personal success.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609751175_ncjw4_img_2821.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609751172_6ho18_img_2820.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609751296_s2yc8_img_2822.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609751248_3c57l_img_2823.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "9mm+",
+        "10mm"
+      ],
+      "salePercentage": 20,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "flower-amber",
+      "name": "Flower Amber",
+      "price": 3100,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786677972691,
+      "description": "Flower amber—natural fossilized resin containing botanical inclusions—contains succinic acid, which is prized in traditional holistic practices for its natural anti-inflammatory and pain-relieving properties when warmed against the skin. Practitioners of crystal healing value it for its ability to clear negative energy, promote emotional grounding, and encourage a renewed sense of vitality. Visually, its unique internal floral patterns make it a highly sought-after, soothing gemstone for fine jewelry and mindful aesthetic appreciation.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786677829818_k1agd_img_2868.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786677829819_avyh0_img_2871.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786677829913_w7yi5_img_2870.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786677829805_udc5c_img_2869.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "11mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "citrine-freeform-big",
+      "name": "Citrine Freeform (Big)",
+      "price": 2100,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786693616028,
+      "description": "Known as the \"Merchant's Stone,\" citrine is widely believed to attract wealth, financial abundance, and professional success. It carries vibrant solar energy that helps clear negative emotions, inspiring optimism, joy, and mental clarity. Additionally, it stimulates the solar plexus chakra to boost personal confidence, creativity, and daily motivation.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786693568575_j7gw0_img_2864.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786693568399_ndsnc_img_2866.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786693568413_fdbyn_img_2865.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786693568577_avmjf_img_2867.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "kambaba-jasper",
+      "name": "Kambaba Jasper",
+      "price": 390,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786795730811,
+      "description": "Kambaba Jasper is a rare green and black stone composed of ancient fossilized algae that is widely treasured for its soothing, earthy energy. Metaphysically, it is celebrated for bringing deep emotional healing, alleviating stress, and opening the Heart Chakra to encourage personal growth and tranquility. Additionally, its strong grounding properties help anchor scattered energy, making it an exceptional companion for meditation and restoring inner balance.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786795406103_nm444_img_2919.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786795406058_e4328_img_2921.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786795406057_7at87_img_2922.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786795406055_g2bm2_img_2920.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "8mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "aura-gold",
+      "name": "Aura Gold",
+      "price": 880,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786848662761,
+      "description": "Citrine and the gold-plated money ball work together to attract wealth, success, and financial opportunities. Peach sunstone infuses your daily energy with uplifting joy, vitality, and confidence. Flower amber anchors this vibrant mix with soothing, grounding warmth to keep you balanced while manifesting prosperity.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786848619022_vsli3_img_2978.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786848619082_urg87_img_2980.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786848619117_00udm_img_2979.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786848619018_mgwjb_img_2981.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "rose-quartz-2",
+      "name": "Rose Quartz 2",
+      "price": 390,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 7,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786609724819,
+      "description": "Known as the ultimate stone of universal love, rose quartz is celebrated for its ability to open and heal the heart chakra. Metaphysically, it fosters deep emotional healing, self-compassion, and unconditional love by dissolving resentment and past emotional trauma. It is also believed to attract harmonious relationships while promoting inner peace, emotional balance, and stress relief.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609684280_icz7n_img_2832.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609684329_csl4l_img_2833.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609684278_lbvxq_img_2836.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786609684274_lo8w6_img_2835.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm"
+      ],
+      "stoneSizes": [
+        "8mm"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "morganite",
+      "name": "Morganite",
+      "price": 950,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 3,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786936253527,
+      "description": "\"Colorful morganite\"—a blend of pink morganite with sibling beryls like aquamarine, heliodor, and green beryl—works across multiple chakras to unite heart-centered love with clear communication and personal vitality. This spectrum of colors harmonizes the entire energetic field, soothing anxiety and emotional wounds while simultaneously uplifting your mood and mental clarity. By integrating diverse beryl energies, it fosters balanced relationships, confident self-expression, and a well-rounded sense of inner peace.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786936154386_uy6oz_img_3049.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786936154533_zr3t5_img_3051.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786936154535_atb0y_img_3052.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786936154401_s8yjw_img_3050.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "10mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald",
+      "price": 1300,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 3,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786936394728,
+      "description": "Emerald is strongly aligned with the heart chakra, helping to soothe emotional turbulence, foster compassion, and cultivate deep, harmonious relationships. Traditionally linked to Mercury, it sharpens mental clarity, enhances memory, and boosts persuasive, eloquent communication. Beyond its mental and emotional support, this vibrant gemstone is historically revered for attracting wealth, prosperity, and creative vitality.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786936270311_kw775_img_3059.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786936270314_pgnzz_img_3060.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786936270357_k52cu_img_3062.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786936270316_vrvyw_img_3061.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm",
+        "15cm"
+      ],
+      "stoneSizes": [
+        "11mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "serene",
+      "name": "Serene",
+      "price": 1600,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1787020551963,
+      "description": "Wearing Clear Quartz, Aquamarine, and Green Moonstone together creates a balanced synergy that soothes stress, enhances intuition, and promotes clear, heart-centered communication. Aquamarine and Green Moonstone work to calm emotions and open honest dialogue, while Clear Quartz amplifies these gentle energies and sharpens mental clarity. Wearing them daily provides a steady shield of emotional balance, helping you navigate difficult conversations with calm confidence.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020530361_rvdly_img_3169.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020530523_hiofa_img_3175.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020530360_lls7o_img_3172.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020530521_sna7q_img_3170.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020530347_1gxk4_img_3171.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "12mm+"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "valence",
+      "name": "Valence",
+      "price": 750,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 750,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1787020716480,
+      "description": "",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020598292_c8dra_img_3160.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020598438_m54jw_img_3163.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020598294_9esxg_img_3164.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020598367_0q2fh_img_3161.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787020598482_hh7k2_img_3167.jpeg"
+      ],
+      "sizes": [
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "10mm+"
+      ],
+      "salePercentage": 0,
+      "saleUntil": ""
+    },
+    {
+      "id": "estelas",
+      "name": "Estelas",
+      "price": 350,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1787042845646,
+      "description": "Wealth, Protection, Health and Love",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787042831370_zult7_img_3177.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm"
+      ],
+      "salePercentage": 0,
+      "saleUntil": ""
+    },
+    {
+      "id": "bright-travel",
+      "name": "Bright Travel",
+      "price": 500,
+      "category": "personalized",
+      "featured": true,
+      "isCustomBase": true,
+      "status": "Sold Out",
+      "badge": "SOLD OUT",
+      "stockQty": 1,
+      "soldCount": 1,
+      "isNew": true,
+      "createdAt": 1787109699883,
+      "description": "This bracelet protects against physical transit risks, eases travel anxiety, and promotes safe passage through the combined energies of Malachite and White Moonstone. Citrine combats fatigue and jet lag to maintain high stamina, optimism, and mental drive throughout demanding work schedules. Meanwhile, Smoky Quartz and Hematite provide vital grounding and resilience, shielding against chaotic airport crowds and keeping focus sharp on the road.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787109681289_jjiej_img_3243.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787109681301_qux1p_img_3245.jpeg"
+      ],
+      "sizes": [
+        "16cm"
+      ],
+      "stoneSizes": [
+        "10mm"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    },
+    {
+      "id": "black-tourmaline",
+      "name": "Black Tourmaline",
+      "price": 1500,
+      "category": "gemstones",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 2,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1787221465591,
+      "description": "* Energetic Protection: Raw black tourmaline is widely used as a protective shield to absorb and deflect negative energies, psychic stress, and toxic environments.\n * Grounding & Stability: Connected deeply to the root chakra, it promotes emotional stability, helping to reduce anxiety, calm racing thoughts, and anchor your focus.\n * EMF & Environmental Defense: Many place the raw stone near computers, routers, and electronics under the belief that it helps neutralize electromagnetic frequencies (EMF) and clears environmental pollutants.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787221449449_zx9lp_img_3349.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787221449629_iwass_img_3350.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787221449436_rnktp_img_3348.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787221449630_zxsk4_img_3351.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787221449951_f7p5c_img_3340.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787221449819_hvwcl_img_3341.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787221449818_o9zs4_img_3338.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1787221449901_xhpz7_img_3339.jpeg"
+      ],
+      "sizes": [
+        "14cm",
+        "15cm",
+        "16cm",
+        "17cm",
+        "18cm",
+        "19cm",
+        "20cm"
+      ],
+      "stoneSizes": [],
+      "salePercentage": 20,
+      "saleUntil": ""
+    },
+    {
+      "id": "citrine-freeform-small",
+      "name": "Citrine Freeform (Small)",
+      "price": 1300,
+      "category": "bracelets",
+      "featured": true,
+      "isCustomBase": false,
+      "status": "Available",
+      "badge": "NEW",
+      "stockQty": 1,
+      "soldCount": 0,
+      "isNew": true,
+      "createdAt": 1786693681674,
+      "description": "Known as the \"Merchant's Stone,\" citrine is widely believed to attract wealth, financial abundance, and professional success. It carries vibrant solar energy that helps clear negative emotions, inspiring optimism, joy, and mental clarity. Additionally, it stimulates the solar plexus chakra to boost personal confidence, creativity, and daily motivation.",
+      "images": [
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786693632735_260ij_img_2859.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786693632781_j6qct_img_2861.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786693632733_tklqj_img_2862.jpeg",
+        "https://asltoyrmipekmbsuhfvo.supabase.co/storage/v1/object/public/media/hd_1786693632738_4kuyn_img_2860.jpeg"
+      ],
+      "sizes": [
+        "15cm",
+        "16cm",
+        "17cm"
+      ],
+      "stoneSizes": [
+        "Other Sizes"
+      ],
+      "salePercentage": 15,
+      "saleUntil": "2026-08-31"
+    }
+  ],
   "youtubeShorts": [
     {
       "id": "21pHSgQB--Q",

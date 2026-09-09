@@ -73,6 +73,7 @@ const DEFAULT_SEED_DATA = {
 class StoreManager {
   constructor() {
     this.data = null;
+    this.catalogState = "loading";
     this.cart = [];
     this.observers = [];
     const SUPABASE_URL = "https://asltoyrmipekmbsuhfvo.supabase.co";
@@ -85,13 +86,6 @@ class StoreManager {
 
   // Initialize data from Supabase Cloud or fallback to products.json
   async init() {
-    for (let i = localStorage.length - 1; i >= 0; i--) {
-      const key = localStorage.key(i);
-      if (key && (key.startsWith("taras_collection_") || key.startsWith("tara_")) && key !== LOCAL_STORAGE_KEY && key !== CART_STORAGE_KEY && key !== "tara_admin_unsaved_product_draft") {
-        localStorage.removeItem(key);
-      }
-    }
-
     this.loadCart();
     
     // Step 1: Instant baseline render (with fast 2s network timeout to prevent mobile browser hangs)
@@ -99,7 +93,7 @@ class StoreManager {
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2000);
-      const response = await fetch("data/products.json?v=" + Date.now(), { signal: controller.signal });
+      const response = await fetch("data/products.json", { signal: controller.signal });
       clearTimeout(timeoutId);
       if (response.ok) {
         baseData = await response.json();
@@ -110,12 +104,15 @@ class StoreManager {
     }
 
     if (!baseData) {
-      const localData = localStorage.getItem(LOCAL_STORAGE_KEY);
+      let localData = null;
+      try { localData = localStorage.getItem(LOCAL_STORAGE_KEY); } catch (e) { /* Storage can be unavailable in private browsers. */ }
       if (localData) {
         try { baseData = JSON.parse(localData); } catch (err) { localStorage.removeItem(LOCAL_STORAGE_KEY); }
       }
     }
     this.data = baseData || JSON.parse(JSON.stringify(DEFAULT_SEED_DATA));
+    this.catalogState = "refreshing";
+    this.syncCartWithLiveCatalog();
 
     // Step 2: Background Real-Time Cloud Sync (Stale-While-Revalidate pattern)
     // This allows first-time mobile visitors to view the storefront immediately in under 0.1 seconds!
@@ -127,13 +124,14 @@ class StoreManager {
             .select("*");
 
           if (!error && dbProducts) {
+            this.catalogState = "ready";
             console.log(`⚡ Background sync: loaded ${dbProducts.length} live products from Supabase Cloud!`);
             
             // Normalize PostgreSQL snake_case column names into standard JavaScript camelCase properties
             const normalized = dbProducts.map(p => ({
               ...p,
               isCustomBase: p.is_custom_base !== undefined ? p.is_custom_base : p.isCustomBase,
-              stockQty: p.stock_qty !== undefined ? p.stock_qty : (p.stockQty || 1),
+              stockQty: p.stock_qty !== undefined ? p.stock_qty : (p.stockQty ?? 1),
               soldCount: p.sold_count !== undefined ? p.sold_count : (p.soldCount || 0),
               stoneSizes: p.stone_sizes !== undefined ? p.stone_sizes : p.stoneSizes,
               createdAt: p.created_at !== undefined ? p.created_at : p.createdAt,
@@ -146,6 +144,8 @@ class StoreManager {
             this.saveToStorage();
             this.notifyObservers();
           } else if (error) {
+            this.catalogState = "offline";
+            this.notifyObservers();
             console.warn("Supabase background fetch notice:", error?.message);
           }
 
@@ -167,11 +167,14 @@ class StoreManager {
             this.notifyObservers();
           }
         } catch (cloudErr) {
+          this.catalogState = "offline";
+          this.notifyObservers();
           console.warn("Offline fallback: Supabase cloud connection unavailable:", cloudErr);
         }
       }, 50);
     }
 
+    if (!this.supabase) this.catalogState = "offline";
     this.saveToStorage();
     this.notifyObservers();
     return this.data;
@@ -269,7 +272,7 @@ class StoreManager {
 
   /* --- SUPABASE CLOUD SYNC METHODS --- */
   async saveProductToCloud(prod) {
-    if (!this.supabase || !prod) return;
+    if (!this.supabase || !prod) return {ok:false,error:new Error("Cloud connection unavailable. Sign in and try again.")};
     try {
       const row = {
         id: prod.id || `prod-${Date.now()}`,
@@ -301,8 +304,10 @@ class StoreManager {
       } else {
         console.log(`☁️ Successfully synced "${row.name}" to Supabase Cloud!`);
       }
+      return {ok:!error,error};
     } catch (e) {
       console.error("Cloud saving exception:", e);
+      return {ok:false,error:e};
     }
   }
 
@@ -332,7 +337,7 @@ class StoreManager {
   }
 
   async saveProofToCloud(proof) {
-    if (!this.supabase || !proof) return;
+    if (!this.supabase || !proof) return {ok:false,error:new Error("Cloud connection unavailable. Sign in and try again.")};
     try {
       const row = {
         id: proof.id || `proof-${Date.now()}`,
@@ -350,8 +355,10 @@ class StoreManager {
       } else {
         console.log(`☁️ Successfully synced proof "${row.id}" to Supabase Cloud!`);
       }
+      return {ok:!error,error};
     } catch (e) {
       console.error("Cloud saving exception for proof:", e);
+      return {ok:false,error:e};
     }
   }
 
@@ -412,10 +419,12 @@ class StoreManager {
 
   /* --- CART OPERATIONS --- */
   loadCart() {
-    const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+    let savedCart = null;
+    try { savedCart = localStorage.getItem(CART_STORAGE_KEY); } catch (e) { this.cart = []; }
     if (savedCart) {
       try {
-        this.cart = JSON.parse(savedCart);
+        const parsed = JSON.parse(savedCart);
+        this.cart = Array.isArray(parsed) ? parsed : [];
       } catch (e) {
         this.cart = [];
       }
@@ -441,12 +450,12 @@ class StoreManager {
       const prod = this.getProductById(item.productId);
       if (prod) {
         const origPrice = parseFloat(prod.price) || 0;
-        const salePct = parseFloat(prod.salePercentage) || 0;
-        const isSoldOut = prod.status === "Sold Out";
-        const isOnSale = !isSoldOut && salePct > 0;
-        const correctPrice = isOnSale ? Number((origPrice * (1 - salePct / 100)).toFixed(2)) : origPrice;
+        const q = window.TaraPricing.quote(prod);
+        const salePct = q.discount;
+        const correctPrice = q.price;
 
         if (item.price !== correctPrice || item.origPrice !== origPrice || item.salePercentage !== salePct || item.saleUntil !== (prod.saleUntil || "")) {
+          if (item.price !== correctPrice) this.cartNotice = "An offer ended or a price changed. Your cart has been updated.";
           item.price = correctPrice;
           item.origPrice = origPrice;
           item.salePercentage = salePct;
@@ -463,7 +472,9 @@ class StoreManager {
   addToCart(productId, size = "16cm", category = "Adult", quantity = 1, customNotes = "") {
     const product = this.getProductById(productId);
     if (!product) return false;
-    if (product.status === "Sold Out" || product.status === "Hidden") return false;
+    if (!window.TaraPricing.available(product)) return false;
+    const already = this.cart.filter(i => i.productId === productId).reduce((n,i) => n + i.quantity, 0);
+    if (product.stockQty != null && already + quantity > Number(product.stockQty)) return false;
 
     const existingIndex = this.cart.findIndex(
       item => item.productId === productId && item.size === size && item.category === category && item.customNotes === customNotes
@@ -473,7 +484,7 @@ class StoreManager {
       this.cart[existingIndex].quantity = (parseInt(this.cart[existingIndex].quantity, 10) || 1) + (parseInt(quantity, 10) || 1);
     } else {
       const origPrice = parseFloat(product.price) || 0;
-      const salePct = parseFloat(product.salePercentage) || 0;
+      const salePct = window.TaraPricing.quote(product).discount;
       const finalPrice = (salePct > 0) ? Number((origPrice * (1 - salePct / 100)).toFixed(2)) : origPrice;
       this.cart.push({
         id: "cart-" + Date.now() + Math.random().toString(36).substr(2, 4),
@@ -504,6 +515,9 @@ class StoreManager {
   updateCartQuantity(cartItemId, delta) {
     const item = this.cart.find(i => i.id === cartItemId);
     if (item) {
+      const p = this.getProductById(item.productId);
+      const total = this.cart.filter(i => i.productId === item.productId).reduce((n,i) => n + i.quantity, 0);
+      if (delta > 0 && (!window.TaraPricing.available(p) || (p.stockQty != null && total + delta > Number(p.stockQty)))) return false;
       item.quantity = (parseInt(item.quantity, 10) || 1) + parseInt(delta, 10);
       if (item.quantity <= 0) {
         this.removeFromCart(cartItemId);

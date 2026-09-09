@@ -483,7 +483,7 @@ class StorefrontApp {
         all = all.filter(p => p.featured === true && p.category !== "personalized" && !p.isCustomBase);
       }
       else if (options.saleOnly) {
-        all = all.filter(p => parseFloat(p.salePercentage) > 0 && p.status !== "Sold Out");
+        all = all.filter(p => window.TaraPricing.quote(p).active && p.status !== "Sold Out");
       }
       else if (options.category === "personalized") {
         all = all.filter(p => p.category === "personalized" || p.isCustomBase === true);
@@ -496,7 +496,7 @@ class StorefrontApp {
     // Apply status sub-navigation filters (Sale, Available, Sold Out) for category views
     if (!options.featuredOnly && !options.saleOnly && !options.query) {
       if (this.currentSubFilter === "sale") {
-        all = all.filter(p => parseFloat(p.salePercentage) > 0 && p.status !== "Sold Out");
+        all = all.filter(p => window.TaraPricing.quote(p).active && p.status !== "Sold Out");
       } else if (this.currentSubFilter === "available") {
         all = all.filter(p => p.status !== "Sold Out");
       } else if (this.currentSubFilter === "soldout") {
@@ -602,7 +602,7 @@ class StorefrontApp {
 
     const imgList = Array.isArray(product.images) && product.images.length > 0 ? product.images : ["assets/brand/logo.jpg"];
     const mainImg = imgList[0];
-    const salePct = parseFloat(product.salePercentage) || 0;
+    const salePct = window.TaraPricing.quote(product).discount;
     const isOnSale = !isSoldOut && salePct > 0;
     const photoCountBadge = isOnSale ? `<span class="absolute top-3 right-3 bg-rust text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full border border-white/20 z-10 flex items-center space-x-1 shadow-lg animate-pulse"><span>🔥 ${salePct}% OFF</span></span>` : "";
 
@@ -674,7 +674,7 @@ class StorefrontApp {
     this.activeImageIndex = 0;
 
     const origPrice = parseFloat(product.price) || 0;
-    const salePct = parseFloat(product.salePercentage) || 0;
+    const salePct = window.TaraPricing.quote(product).discount;
     const isSoldOut = product.status === "Sold Out";
     const isOnSale = !isSoldOut && salePct > 0;
     const discountedPrice = isOnSale ? Number((origPrice * (1 - salePct / 100)).toFixed(2)) : origPrice;

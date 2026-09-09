@@ -310,7 +310,7 @@ class AdminDashboard {
     const list = document.getElementById("admin-product-list");
     if (!list || !window.TaraStore) return;
 
-    const products = window.TaraStore.data.products || [];
+    const products = window.TaraStore.data?.products || [];
     list.innerHTML = "";
 
     let total = products.length;
@@ -324,10 +324,10 @@ class AdminDashboard {
       if (prod.status === "Available") avail++;
       else if (prod.status === "Sold Out") sold++;
       else if (prod.status === "Hidden") hidden++;
-      if (parseFloat(prod.salePercentage) > 0 && prod.status !== "Sold Out") sale++;
+      if (window.TaraPricing.quote(prod).active) sale++;
 
       const soldNum = parseInt(prod.soldCount || 0, 10);
-      const effectiveSold = soldNum > 0 ? soldNum : (prod.status === "Sold Out" ? 1 : 0);
+      const effectiveSold = Math.max(0, soldNum);
       if (effectiveSold > 0) {
         const origPrice = parseFloat(prod.price) || 0;
         const salePct = parseFloat(prod.salePercentage) || 0;
@@ -338,12 +338,15 @@ class AdminDashboard {
 
     const searchQuery = document.getElementById("admin-search-catalog")?.value.trim().toLowerCase() || "";
     const statusFilter = this.activeStatusFilter || "all";
+    const categoryFilter=document.getElementById("admin-category-filter")?.value||"all";
     let visibleProducts = products.filter(p => {
       const matchesSearch = !searchQuery || (p.name || "").toLowerCase().includes(searchQuery) || (p.category && p.category.toLowerCase().includes(searchQuery));
-      const matchesStatus = statusFilter === "all" || (statusFilter === "Sale" ? (parseFloat(p.salePercentage) > 0 && p.status !== "Sold Out") : p.status === statusFilter);
-      return matchesSearch && matchesStatus;
+      const matchesStatus = statusFilter === "all" || (statusFilter === "Sale" ? window.TaraPricing.quote(p).active : statusFilter === "Available" ? window.TaraPricing.available(p) : statusFilter === "Sold Out" ? p.status!=="Hidden"&&!window.TaraPricing.available(p) : p.status === statusFilter);
+      const matchesCategory=categoryFilter==="all"||p.category===categoryFilter||(categoryFilter==="stones"&&["gemstones","charms","charms_grid","natural-stones"].includes(p.category));
+      return matchesSearch && matchesStatus && matchesCategory;
     });
 
+    const count=document.getElementById("admin-filter-count");if(count)count.textContent=`${visibleProducts.length} of ${products.length} items`;
     // Ensure NEW items and recently added items are always displayed at the very top
     visibleProducts = visibleProducts.sort((a, b) => {
       const aNew = (a.badge === "NEW" || a.isNew === true) ? 1 : 0;
@@ -421,31 +424,32 @@ class AdminDashboard {
     if (elGross) elGross.textContent = `₱ ${grossSales.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
   }
 
-  adjustSoldCount(id, delta) {
+  async adjustSoldCount(id, delta) {
     const p = window.TaraStore?.getProductById(id);
     if (!p) return;
     const current = parseInt(p.soldCount || 0, 10);
     const updated = Math.max(0, current + delta);
-    p.soldCount = updated;
-    window.TaraStore.saveData();
-    if (window.TaraStore?.saveProductToCloud) window.TaraStore.saveProductToCloud(p);
+    const result=await window.TaraStore.saveProductToCloud({...p,soldCount:updated});
+    if(!result?.ok)return;
+    p.soldCount=updated;window.TaraStore.saveData();
     window.TaraApp?.showToast(`🏷️ "${p.name}" marked as ${updated} sold!`, "success");
   }
 
-  toggleStatus(productId) {
+  async toggleStatus(productId) {
     const product = window.TaraStore.getProductById(productId);
     if (!product) return;
+    const next={...product};
     const statuses = ["Available", "Sold Out", "Hidden"];
     const currentIdx = statuses.indexOf(product.status || "Available");
     const nextIdx = (currentIdx + 1) % statuses.length;
-    product.status = statuses[nextIdx];
-    if (product.status === "Sold Out") {
-      product.badge = "SOLD OUT";
-    } else if (product.badge === "SOLD OUT" && product.status !== "Sold Out") {
-      product.badge = "NEW";
+    next.status = statuses[nextIdx];
+    if (next.status === "Sold Out") {
+      next.badge = "SOLD OUT";
+    } else if (next.badge === "SOLD OUT" && next.status !== "Sold Out") {
+      next.badge = "NEW";
     }
-    window.TaraStore.saveData();
-    if (window.TaraStore?.saveProductToCloud) window.TaraStore.saveProductToCloud(product);
+    const result=await window.TaraStore.saveProductToCloud(next);if(!result?.ok)return;
+    Object.assign(product,next);window.TaraStore.saveData();
     window.TaraApp?.showToast(`Updated "${product.name}" to ${product.status}`, "info");
   }
 
@@ -849,7 +853,7 @@ class AdminDashboard {
     }
   }
 
-  saveProductFromForm() {
+  async saveProductFromForm() {
     if (this.isSaving) return; // Prevent double-clicking and duplicate uploads!
     const name = document.getElementById("form-prod-name")?.value.trim();
     const priceVal = parseFloat(document.getElementById("form-prod-price")?.value);
@@ -867,6 +871,8 @@ class AdminDashboard {
       return;
     }
 
+    const backup=JSON.parse(JSON.stringify(window.TaraStore.data.products));
+    let saved=false;
     this.isSaving = true;
     const saveBtn = document.getElementById("admin-save-product-btn");
     if (saveBtn) {
@@ -895,22 +901,6 @@ class AdminDashboard {
       if (this.editingProductId) {
         const existing = window.TaraStore.getProductById(this.editingProductId);
         if (existing) {
-          const expectedSlug = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-          if (expectedSlug && !existing.id.startsWith(expectedSlug)) {
-            const oldId = existing.id;
-            const newCleanId = window.TaraStore.generateCleanId ? window.TaraStore.generateCleanId(name, oldId) : (expectedSlug + "-" + Date.now().toString(36));
-            existing.id = newCleanId;
-            this.editingProductId = newCleanId;
-            if (window.TaraStore.cart && Array.isArray(window.TaraStore.cart)) {
-              window.TaraStore.cart.forEach(c => {
-                if (c.productId === oldId) c.productId = newCleanId;
-              });
-              if (typeof window.TaraStore.saveCart === "function") window.TaraStore.saveCart();
-            }
-            if (window.TaraApp && window.TaraApp.activeProductId === oldId) {
-              window.TaraApp.activeProductId = newCleanId;
-            }
-          }
           existing.name = name;
           existing.price = priceVal;
           existing.salePercentage = salePercentage;
@@ -926,7 +916,7 @@ class AdminDashboard {
           existing.images = finalImages;
           existing.sizes = finalSizes;
           existing.stoneSizes = finalStones;
-          if (window.TaraStore?.saveProductToCloud) window.TaraStore.saveProductToCloud(existing);
+          const result=await window.TaraStore.saveProductToCloud(existing);if(!result?.ok)throw result?.error||new Error("Save failed");
         }
       } else {
         const newId = window.TaraStore.generateCleanId ? window.TaraStore.generateCleanId(name) : (name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + "-" + Date.now().toString(36));
@@ -952,32 +942,19 @@ class AdminDashboard {
         };
         if (window.TaraStore && window.TaraStore.data && window.TaraStore.data.products) {
           window.TaraStore.data.products.unshift(newProduct);
-          if (window.TaraStore?.saveProductToCloud) window.TaraStore.saveProductToCloud(newProduct);
+          const result=await window.TaraStore.saveProductToCloud(newProduct);if(!result?.ok)throw result?.error||new Error("Save failed");
         }
       }
 
       window.TaraStore.saveData();
+      saved=true;
       localStorage.removeItem(ADMIN_DRAFT_KEY);
 
-      const actionText = this.editingProductId ? `Updated "${name}" in ${destName}` : `New product is added to ${destName}`;
-      window.TaraApp?.showToast(`✅ ${actionText}! Redirecting in 2s...`, "success");
-
-      // Automatically navigate to the destination tab after 2 seconds
-      const targetTab = (actualCategory && ["personalized", "bracelets", "gemstones", "charms", "charms_grid"].includes(actualCategory)) 
-        ? (["gemstones", "charms", "charms_grid"].includes(actualCategory) ? "natural-stones" : actualCategory) : "home";
-      setTimeout(() => {
-        if (window.TaraApp && typeof window.TaraApp.selectTab === "function") {
-          if (["gemstones", "charms", "charms_grid"].includes(actualCategory) && typeof window.TaraApp.setNaturalStonesSubTab === "function") {
-            window.TaraApp.setNaturalStonesSubTab(actualCategory);
-          } else {
-            window.TaraApp.selectTab(targetTab);
-          }
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      }, 2000);
+      window.TaraApp?.showToast(`Saved “${name}” to your store.`, "success");
     } catch (err) {
+      window.TaraStore.data.products=backup;
       console.error("Error saving product:", err);
-      alert("⚠️ Error saving product. Storage limit may have been reached. Please check image sizes or use URLs.");
+      alert("Not saved to the store. Your form is still open. Check your connection and sign-in, then try Save Product again.");
     } finally {
       // ALWAYS release saving lock and instantly close modal so user is NEVER stuck on 'Saving...'!
       this.isSaving = false;
@@ -986,7 +963,7 @@ class AdminDashboard {
         saveBtn.disabled = false;
         saveBtn.innerText = "Save Product";
       }
-      this.closeProductModal();
+      if(saved)this.closeProductModal();
       this.renderInventoryList();
     }
   }
@@ -1041,7 +1018,8 @@ class AdminDashboard {
     window.TaraStore.data.customerProofs.unshift(newProof);
     window.TaraStore.saveData();
     if (window.TaraStore.saveProofToCloud) {
-      await window.TaraStore.saveProofToCloud(newProof);
+      const result=await window.TaraStore.saveProofToCloud(newProof);
+      if(!result?.ok){window.TaraStore.data.customerProofs=window.TaraStore.data.customerProofs.filter(p=>p.id!==newProof.id);window.TaraStore.saveData();window.TaraApp?.showToast("Not published. Keep the form open and try again.","error");return;}
     }
     this.toggleAddProofForm();
     this.renderProofsList();
@@ -1201,7 +1179,7 @@ class AdminDashboard {
 
     products.forEach(p => {
       const soldNum = parseInt(p.soldCount || 0, 10);
-      const effectiveSold = soldNum > 0 ? soldNum : (p.status === "Sold Out" ? 1 : 0);
+      const effectiveSold = Math.max(0, soldNum);
       if (effectiveSold > 0) {
         const origPrice = parseFloat(p.price) || 0;
         const salePct = parseFloat(p.salePercentage) || 0;
