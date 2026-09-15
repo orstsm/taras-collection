@@ -1,0 +1,4 @@
+Contact: https://www.facebook.com/TarasOnline
+Expires: 2027-09-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://tarascollection.store/.well-known/security.txt

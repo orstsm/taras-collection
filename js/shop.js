@@ -87,7 +87,7 @@ function renderCatalog() {
  $('#catalog-state').innerHTML=!livePending&&store.catalogState==='offline'?'<p class="notice">Showing our saved collection. Confirm current availability together. <button data-action="retry">Refresh</button></p>':'';
 }
 function renderProduct(id, preserve=false) {
- const p=store.getProductById(id);if(!p||p.status==='Hidden'){$('#product').innerHTML=livePending?'<p class="loading-copy">Finding your piece…</p>':'<div class="empty"><h1>We couldn’t find that piece.</h1><p>It may no longer be in the collection.</p><a class="button primary" href="#shop">Browse the collection</a></div>';productId=null;return;}
+ const p=store.getProductById(id);if(!p||p.status==='Hidden'){$('#product').innerHTML=livePending?'<p class="loading-copy">Finding your piece…</p>':'<div class="empty"><h1 id="product-title">We couldn’t find that piece.</h1><p>It may no longer be in the collection.</p><a class="button primary" href="#shop">Browse the collection</a></div>';productId=null;return;}
  if(!preserve||productId!==id){selectedSize='';imageIndex=0;}productId=id;
  const needsSize=['bracelets','personalized'].includes(p.category)||p.isCustomBase;const sizes=Array.isArray(p.sizes)&&p.sizes.length?p.sizes:store.getStoreInfo().defaultWristSizes;
  if(needsSize&&sizes.length===1)selectedSize=sizes[0];
@@ -158,5 +158,6 @@ fetch('data/image-map.json').then(r=>r.json()).then(map=>{imageMap=map;if(route.
 try{lastListing=sessionStorage.getItem('tara_last_listing')||'#shop';}catch{}
 renderRoute();
 // The store's baseline init is asynchronous; live fetch begins after its baseline is set.
-const waitForBaseline=setInterval(()=>{if(store.data){clearInterval(waitForBaseline);refreshCatalog();refreshProofs();renderVideos();}},50);
+function deferSection(selector,callback){const element=$(selector);if(!element)return;if(!('IntersectionObserver' in window)){callback();return;}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();callback();}},{rootMargin:'400px'});observer.observe(element);}
+const waitForBaseline=setInterval(()=>{if(store.data){clearInterval(waitForBaseline);refreshCatalog();deferSection('#customer-proofs',refreshProofs);deferSection('#leslie-videos',renderVideos);}},50);
 })();

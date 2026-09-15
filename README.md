@@ -1,3 +1,7 @@
+## September 2026 performance update
+
+The current storefront uses lightweight CSS crystal animation, self-hosted fonts and WebP thumbnails. Earlier Three.js implementation notes below are historical. Run `npm test`, `npm run check` and `npm run seo` to validate and refresh the static sitemap. Hosting-only security headers are documented in [deployment/SECURITY-HEADERS.md](deployment/SECURITY-HEADERS.md); they are not applied by committing these files to GitHub Pages.
+
 # Tara’s Collection
 
 Mobile-first redesign of the supplied website. The full original ZIP was copied into this folder before editing. The storefront remains a static website and reads the existing Supabase project; no products or pictures need to be reuploaded.
