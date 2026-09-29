@@ -14,7 +14,7 @@ const DEFAULT_SEED_DATA = {
   storeInfo: {
     name: "Tara's Collection",
     tagline: "Custom Bracelets & Handcrafted Healing Stones",
-    phone: "0915 457 1859",
+    phone: "0961 782 8473",
     messengerId: "109568137198741",
     messengerUrl: "https://m.me/109568137198741",
     facebookPage: "https://www.facebook.com/profile.php?id=100063858590900",
