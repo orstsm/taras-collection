@@ -71,7 +71,6 @@ mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent
 .hero-media.is-playing .crystal-fallback{opacity:0}
 .hero-media .crystal-video::-webkit-media-controls-start-playback-button{display:none!important}
 
-.media-caption #hero-motion{min-height:44px;min-width:100px;color:#f4f0e6;border-color:#a5b8a088}
 .proof-arrows{display:flex;flex:none;gap:8px}
 .proof-controls button[aria-disabled=true]{opacity:.45;cursor:default}
 .proof-grid{scroll-snap-type:x proximity}

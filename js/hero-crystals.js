@@ -1,44 +1,106 @@
-/* Decorative film: reveal only during playback, with a still-image fallback. */
-const media=document.querySelector('#hero-media'),video=document.querySelector('#crystal-video');
-const control=document.querySelector('#hero-motion');
-const preference=matchMedia('(prefers-reduced-motion: reduce)');
-let visible=true,pending=false,attempt=0,manualPlayback=null;
-video.muted=true;video.defaultMuted=true;video.playsInline=true;video.controls=false;
-function wantsPlayback(){
- return visible&&!document.hidden&&!document.querySelector('#home').hidden
-  &&(manualPlayback??!preference.matches);
+/* Use the same looping footage as an animated image if inline video cannot play. */
+const media = document.querySelector('#hero-media');
+const home = document.querySelector('#home');
+const video = document.querySelector('#crystal-video');
+const image = document.querySelector('#crystal-fallback');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const stillSource = image.getAttribute('src');
+const loopSource = image.dataset.loopSrc;
+
+let visible = true;
+let pending = false;
+let attempt = 0;
+let fallbackTimer;
+let imageFailed = false;
+
+video.muted = true;
+video.defaultMuted = true;
+video.playsInline = true;
+video.controls = false;
+
+function wantsMotion() {
+ return visible && !document.hidden && !home.hidden && !motion.matches;
 }
-function updateControl(){
- if(!control)return;
- control.hidden=false;
- control.textContent=video.paused&&!pending?'Play animation':'Pause animation';
+
+function showImage(animated) {
+ const source = animated && !imageFailed ? loopSource : stillSource;
+ if (image.getAttribute('src') !== source) image.src = source;
 }
-function sync(){
- if(!wantsPlayback()){++attempt;pending=false;video.pause();media.classList.remove('is-playing');updateControl();return;}
- if(pending||!video.paused)return;
- if(!video.hasAttribute('src'))video.src=video.dataset.src;
- const current=++attempt;pending=true;video.muted=true;
- updateControl();
- video.play().then(()=>{if(current!==attempt)return;pending=false;updateControl();}).catch(()=>{
-  if(current!==attempt)return;
-  pending=false;media.classList.remove('is-playing');updateControl();
+
+function useFallback() {
+ clearTimeout(fallbackTimer);
+ media.classList.remove('is-playing');
+ showImage(wantsMotion());
+}
+
+function allowTimeForVideo() {
+ clearTimeout(fallbackTimer);
+ fallbackTimer = setTimeout(useFallback, 1500);
+}
+
+function sync() {
+ if (!wantsMotion()) {
+  ++attempt;
+  pending = false;
+  video.pause();
+  useFallback();
+  return;
+ }
+ if (video.error) {
+  useFallback();
+  return;
+ }
+ if (pending || !video.paused) return;
+
+ const current = ++attempt;
+ pending = true;
+ allowTimeForVideo();
+ if (!video.hasAttribute('src')) video.src = video.dataset.src;
+ video.play().then(() => {
+  if (current === attempt) pending = false;
+ }).catch(() => {
+  if (current !== attempt) return;
+  pending = false;
+  useFallback();
  });
 }
-control?.addEventListener('click',()=>{
- manualPlayback=video.paused&&!pending;
- sync();
+
+video.addEventListener('playing', () => {
+ if (!wantsMotion()) {
+  sync();
+  return;
+ }
+ clearTimeout(fallbackTimer);
+ media.classList.add('is-playing');
+ showImage(false);
 });
-// A browser may require a real gesture, including inside Messenger on iOS.
-function retry(){if(video.paused&&wantsPlayback())sync();}
-document.addEventListener('touchend',retry,{passive:true});document.addEventListener('click',retry);document.addEventListener('keydown',retry);
-preference.addEventListener('change',()=>{
- if(preference.matches&&manualPlayback===true)manualPlayback=null;
- sync();
+video.addEventListener('pause', useFallback);
+video.addEventListener('error', () => {
+ pending = false;
+ useFallback();
 });
-video.addEventListener('playing',()=>{if(wantsPlayback())media.classList.add('is-playing');else sync();});
-video.addEventListener('pause',()=>{media.classList.remove('is-playing');updateControl();});
-video.addEventListener('error',()=>{pending=false;media.classList.remove('is-playing');updateControl();});
-video.addEventListener('canplay',sync);
-document.addEventListener('visibilitychange',sync);window.addEventListener('pageshow',sync);window.addEventListener('focus',sync);window.addEventListener('tara:viewchange',sync);
+video.addEventListener('waiting', () => {
+ if (wantsMotion() && media.classList.contains('is-playing')) allowTimeForVideo();
+});
+image.addEventListener('error', () => {
+ if (image.getAttribute('src') !== loopSource) return;
+ imageFailed = true;
+ showImage(false);
+});
+
+motion.addEventListener('change', sync);
+document.addEventListener('visibilitychange', sync);
+document.addEventListener('touchend', sync, { passive: true });
+document.addEventListener('click', sync);
+document.addEventListener('keydown', sync);
+window.addEventListener('pageshow', sync);
+window.addEventListener('focus', sync);
+window.addEventListener('tara:viewchange', sync);
 sync();
-if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.01}).observe(media);
+
+if ('IntersectionObserver' in window) {
+ new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  sync();
+ }, { threshold: .01 }).observe(media);
+}
