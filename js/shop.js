@@ -12,6 +12,8 @@ const labels = {shop:'The collection',bracelets:'Bracelets',personalized:'Made p
 let imageMap = {}, route = {}, selectedSize = '', imageIndex = 0, productId = null, limit = 24, lastListing = '#shop', sheetMode = '', opener = null, toastTimer, livePending = true, expiryTimer, productObserver;
 let requestVersion = 0, lastProductsSignature = '', lastPriceSignature = '', suppressDialogBack = false, lastLiveFetch = 0;
 const sheet = $('#sheet'), lightbox = $('#lightbox');
+const pageSize = 24;
+history.scrollRestoration = 'manual';
 const imageUrl = p => imageMap[p.images?.[0]] || safe(p.images?.[0] || 'assets/brand/icon.jpg');
 const categoryName = p => p.isCustomBase || p.category === 'personalized' ? 'Custom bracelet' : ({bracelets:'Bracelet',gemstones:'Natural stone',charms:'Charm',charms_grid:'Charm set'}[p.category] || 'Natural stone');
 const quoteHTML = p => {const q = pricing.quote(p);return `${q.active ? `<del>${money(q.original)}</del>` : ''}<span class="${q.active?'sale-price':''}">${money(q.price)}</span>`;};
@@ -35,19 +37,25 @@ function parseRoute() {
  return {name:labels[name]?name:'home',anchor:['story','questions','customer-proofs'].includes(name)?name:null,id:url.searchParams.get('item'),q:params.get('q')||'',status:params.get('status')||'all',min:params.get('min')||'',max:params.get('max')||'',material:params.get('material')||'',sort:params.get('sort')||'featured'};
 }
 function routeURL(next) {const p=new URLSearchParams();for(const key of ['q','status','min','max','material','sort']) if(next[key] && !['all','featured'].includes(next[key]))p.set(key,next[key]);return `#${next.name==='home'?'shop':next.name}${p.size?'?'+p:''}`;}
-function navigate(url, {replace=false,scroll=true}={}) {
+function navigate(url, {replace=false,scroll=true,focusProduct=null}={}) {
  if(url.startsWith('#'))url=location.pathname+url;
  const hadOverlay=history.state?.overlay==='sheet';
- history.replaceState({...history.state,scroll:scrollY},'',location.href);
- history[replace||hadOverlay?'replaceState':'pushState']({scroll:0},'',url);
+ const listing = !$('#catalog').hidden ? { limit, focusProduct } : null;
+ history.replaceState({...history.state,scroll:scrollY,listing},'',location.href);
+ const listingBack = Boolean(listing && focusProduct && !replace && !hadOverlay);
+ history[replace||hadOverlay?'replaceState':'pushState']({scroll:0,listingBack},'',url);
  renderRoute();if(scroll)window.scrollTo({top:0,behavior:'instant'});
 }
-function renderRoute() {
- route=parseRoute();limit=24;closeSheet(false);lightbox.close();
+function focusCatalogProduct(id) {
+ if (!id) return;
+ $$('#catalog-grid [data-product]').find(link => link.dataset.product === id)?.focus({preventScroll:true});
+}
+function renderRoute(restore=false) {
+ route=parseRoute();limit=restore ? history.state?.listing?.limit || pageSize : pageSize;closeSheet(false);lightbox.close();
  $('#home').hidden=!!route.id || route.name!=='home';$('#catalog').hidden=!!route.id||route.name==='home';$('#product').hidden=!route.id;
  if(route.id) renderProduct(route.id); else if(route.name!=='home') {productId=null;renderCatalog();lastListing=location.hash;try{sessionStorage.setItem('tara_last_listing',lastListing);}catch{}} else {productId=null;renderFeatured();if(route.anchor)requestAnimationFrame(()=>$('#'+route.anchor).scrollIntoView());}
+ if(!route.id)document.title=route.name==='home'?'Tara’s Collection — Natural stones, made personal':(labels[route.name]||'Collection')+' — Tara’s Collection';
  updateSticky();window.dispatchEvent(new Event('tara:viewchange'));
- document.title=route.id?(store.getProductById(route.id)?.name||'Product')+' — Tara’s Collection':route.name==='home'?'Tara’s Collection — Natural stones, made personal':(labels[route.name]||'Collection')+' — Tara’s Collection';
  $$('[data-mobile]').forEach(e=>{if(route.name!=='home'&&!route.id&&e.dataset.mobile===(route.q?'search':'shop'))e.setAttribute('aria-current','page');else e.removeAttribute('aria-current');});
 }
 function allProducts(){return store.getProducts({}).filter(p=>p.status!=='Hidden');}
@@ -76,36 +84,77 @@ function filteredProducts(state=route) {
  return (Date.parse(b.createdAt)||Number(b.createdAt)||0)-(Date.parse(a.createdAt)||Number(a.createdAt)||0);});
 }
 function renderCatalog() {
+ const focusedProduct = document.activeElement.closest('#catalog-grid [data-product]')?.dataset.product;
  const all=filteredProducts();$('#catalog-title').textContent=route.q?`Results for “${route.q}”`:labels[route.name]||'The collection';$('#category-crumb').textContent=route.q?'Search':labels[route.name]||'Collection';$('#catalog-subtitle').textContent=route.q?'Searching across all collections.':route.name==='personalized'?'Start with a design. Make it yours together.':'Natural stones and handcrafted pieces.';
  if(document.activeElement!==$('#search'))$('#search').value=route.q;$('#sort').value=route.sort;
  $$('.category-tabs a').forEach(a=>{if(a.hash==='#'+route.name&&!route.q)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  $('#result-count').textContent=`${all.length} ${all.length===1?'piece':'pieces'}`;
  $('#catalog-grid').innerHTML=all.length?cards(all.slice(0,limit)):allProducts().length?'<div class="empty"><h2>No pieces found.</h2><p>Try another stone or clear your filters.</p><button class="button outline" data-action="reset-filters">Clear search & filters</button></div>':emptyState();
+ focusCatalogProduct(focusedProduct);
  $('#load-more').hidden=all.length<=limit;$('#load-more').textContent=`Show more (${Math.max(0,all.length-limit)} remaining)`;
  const active=[];if(route.status!=='all')active.push(['status',{available:'Available',sold:'Sold out',sale:'On sale'}[route.status]||route.status]);if(route.min)active.push(['min','From '+money(route.min)]);if(route.max)active.push(['max','Up to '+money(route.max)]);if(route.material)active.push(['material',route.material]);
  $('#active-filters').innerHTML=active.map(([key,label])=>`<button class="chip" data-clear="${key}" aria-label="Remove filter: ${esc(label)}">${esc(label)} ×</button>`).join('');$('#filter-count').textContent=active.length?`(${active.length})`:'';
  $('#catalog-state').innerHTML=!livePending&&store.catalogState==='offline'?'<p class="notice">Showing our saved collection. Confirm current availability together. <button data-action="retry">Refresh</button></p>':'';
 }
 function renderProduct(id, preserve=false) {
- const p=store.getProductById(id);if(!p||p.status==='Hidden'){$('#product').innerHTML=livePending?'<p class="loading-copy">Finding your piece…</p>':'<div class="empty"><h1 id="product-title">We couldn’t find that piece.</h1><p>It may no longer be in the collection.</p><a class="button primary" href="#shop">Browse the collection</a></div>';productId=null;return;}
+ const p=store.getProductById(id);
+ if(!p||p.status==='Hidden'){
+  productObserver?.disconnect();
+  document.title = (livePending ? 'Finding your piece' : 'Product unavailable') + ' — Tara’s Collection';
+  $('#product').innerHTML=livePending?'<p class="loading-copy">Finding your piece…</p>':'<div class="empty"><h1 id="product-title">We couldn’t find that piece.</h1><p>It may no longer be in the collection.</p><a class="button primary" href="#shop">Browse the collection</a></div>';
+  productId=null;updateSticky();return;
+ }
+ document.title = p.name + ' — Tara’s Collection';
  if(!preserve||productId!==id){selectedSize='';imageIndex=0;}productId=id;
  const needsSize=['bracelets','personalized'].includes(p.category)||p.isCustomBase;const sizes=Array.isArray(p.sizes)&&p.sizes.length?p.sizes:store.getStoreInfo().defaultWristSizes;
  if(needsSize&&sizes.length===1)selectedSize=sizes[0];
+ else if(!sizes.includes(selectedSize))selectedSize='';
  const images=p.images?.length?p.images:['assets/brand/icon.jpg'];imageIndex=Math.min(imageIndex,images.length-1);
  const custom=p.category==='personalized'||p.isCustomBase,q=pricing.quote(p),stock=pricing.available(p);
  const details=String(p.description||'');
- $('#product').innerHTML=`<nav class="breadcrumbs"><a href="${esc(lastListing)}">Back to collection</a><span>/</span><span>${esc(p.name)}</span></nav><div class="product-layout"><div class="gallery"><div class="gallery-main"><img id="main-product-image" src="${esc(safe(images[imageIndex]))}" alt="${esc(p.name)} — image ${imageIndex+1}" width="800" height="1000"><button class="gallery-zoom" data-action="zoom" aria-label="Enlarge ${esc(p.name)} photograph"><span>View closer</span></button></div><div class="thumbnails" aria-label="Product photographs">${images.length>1?images.map((src,i)=>`<button data-image="${i}" aria-pressed="${imageIndex===i}" aria-label="View photograph ${i+1} of ${images.length}"><img src="${esc(i===0?imageUrl(p):safe(src))}" loading="lazy" alt="" width="62" height="74"></button>`).join(''):''}</div></div><div class="product-info"><div class="product-heading"><p class="eyebrow">${esc(categoryName(p).toUpperCase())}${needsSize?" · HANDCRAFTED WITH CARE":""}</p><h1 id="product-title">${esc(p.name)}</h1><div class="price">${quoteHTML(p)}</div>${soldHTML(p)}<p class="availability">${stock?'Available'+(p.stockQty!=null?` · ${Number(p.stockQty)} ${Number(p.stockQty)===1?'piece':'pieces'}`:''):'Currently sold out'}${q.active?' · Offer ends '+new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',timeZone:'Asia/Manila'}).format(q.end-1):''}</p></div><div class="product-purchase"><dl class="product-facts"><div><dt>Piece</dt><dd>${esc(categoryName(p))}</dd></div>${p.stoneSizes?.length?`<div><dt>Bead / stone size</dt><dd>${esc(p.stoneSizes.join(' · '))}</dd></div>`:needsSize?'<div><dt>Made in</dt><dd>Philippines</dd></div>':''}</dl>${needsSize?`<div id="size-selection"><div class="size-heading"><span>${sizes.length===1?'Available size':'Choose your bracelet size'}</span><button data-action="size-guide">Size guide</button></div><div class="size-options" role="radiogroup" aria-label="Bracelet size">${sizes.map(size=>`<label><input type="radio" name="size" value="${esc(size)}" ${selectedSize===size?'checked':''}><span>${esc(size)}</span></label>`).join('')}</div><p class="purchase-note" style="margin-top:10px">Unsure of the fit? Send us your wrist measurement before ordering.</p></div>`:''}<div class="purchase-actions" id="purchase-actions"><button class="button primary" data-action="add" ${!stock?'disabled':''}>${stock?'Add to bag · '+money(q.price):'Sold out'}</button><button class="button outline" data-action="inquire">${custom?'Personalize this piece':'Ask about this piece'} ${icon('chat')}</button></div><p class="purchase-note">${custom?'Price shown is for the pictured piece. Changes and the final custom price are confirmed together.':'Order on Messenger.'}<br>Delivery cost, payment and availability confirmed before you order.</p></div><div class="faq-list"><details><summary>About this piece</summary><p>${esc(details)}</p><p>Natural variations make each stone individual. References to energy or spiritual meaning describe traditional beliefs and personal symbolism.</p></details><details><summary>Delivery & payment</summary><p>Delivery is through J&amp;T Express. Charges and delivery times vary by destination. Check the <a class="text-link" href="https://www.jtexpress.ph/shipping-rates" target="_blank" rel="noopener">shipping rates</a> and <a class="text-link" href="https://www.jtexpress.ph/shipping-days" target="_blank" rel="noopener">delivery estimates</a>. We’ll confirm the final shipping charge and payment details on Messenger before you order.</p></details><details><summary>Damaged-item returns</summary><p>We accept returns for damaged items. Contact us on Messenger with your order details so we can help arrange the return. For resizing, please discuss your piece with us before ordering.</p></details><details><summary>Care & fit</summary><p>Handle your piece gently and store it separately. Ask us for care instructions specific to your stones, metal details, and stringing, and confirm any resizing arrangements before ordering.</p></details></div></div></div><section class="related"><h2>A few more to connect with.</h2><div class="product-grid">${cards(allProducts().filter(x=>x.id!==p.id&&x.category===p.category&&pricing.available(x)).slice(0,4))}</div></section>`;
+ $('#product').innerHTML=`<nav class="breadcrumbs"><a data-back-to-listing href="${esc(lastListing)}">Back to collection</a><span>/</span><span>${esc(p.name)}</span></nav><div class="product-layout"><div class="gallery"><div class="gallery-main"><img id="main-product-image" alt="" width="800" height="1000"><p class="photo-unavailable" hidden>Photo unavailable</p><button class="gallery-zoom" data-action="zoom" aria-label="Enlarge ${esc(p.name)} photograph"><span>View closer</span></button></div><div class="thumbnails" aria-label="Product photographs">${images.length>1?images.map((src,i)=>`<button data-image="${i}" aria-pressed="${imageIndex===i}" aria-label="View photograph ${i+1} of ${images.length}"><img src="${esc(imageMap[src]||safe(src))}" loading="lazy" alt="" width="62" height="74"><span class="photo-unavailable" hidden>Unavailable</span></button>`).join(''):''}</div></div><div class="product-info"><div class="product-heading"><p class="eyebrow">${esc(categoryName(p).toUpperCase())}${needsSize?" · HANDCRAFTED WITH CARE":""}</p><h1 id="product-title">${esc(p.name)}</h1><div class="price">${quoteHTML(p)}</div>${soldHTML(p)}<p class="availability">${stock?'Available'+(p.stockQty!=null?` · ${Number(p.stockQty)} ${Number(p.stockQty)===1?'piece':'pieces'}`:''):'Currently sold out'}${q.active?' · Offer ends '+new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',timeZone:'Asia/Manila'}).format(q.end-1):''}</p></div><div class="product-purchase"><dl class="product-facts"><div><dt>Piece</dt><dd>${esc(categoryName(p))}</dd></div>${p.stoneSizes?.length?`<div><dt>Bead / stone size</dt><dd>${esc(p.stoneSizes.join(' · '))}</dd></div>`:needsSize?'<div><dt>Made in</dt><dd>Philippines</dd></div>':''}</dl>${needsSize?`<div id="size-selection"><div class="size-heading"><span>${sizes.length===1?'Available size':'Choose your bracelet size'}</span><button data-action="size-guide">Size guide</button></div><div class="size-options" role="radiogroup" aria-label="Bracelet size">${sizes.map(size=>`<label><input type="radio" name="size" value="${esc(size)}" ${selectedSize===size?'checked':''}><span>${esc(size)}</span></label>`).join('')}</div><p class="purchase-note" style="margin-top:10px">Unsure of the fit? Send us your wrist measurement before ordering.</p></div>`:''}<div class="purchase-actions" id="purchase-actions"><button class="button primary" data-action="add" ${!stock?'disabled':''}>${stock?'Add to bag · '+money(q.price):'Sold out'}</button><button class="button outline" data-action="inquire">${custom?'Personalize this piece':'Ask about this piece'} ${icon('chat')}</button></div><p class="purchase-note">${custom?'Price shown is for the pictured piece. Changes and the final custom price are confirmed together.':'Order on Messenger.'}<br>Delivery cost, payment and availability confirmed before you order.</p></div><div class="faq-list"><details><summary>About this piece</summary><p>${esc(details)}</p><p>Natural variations make each stone individual. References to energy or spiritual meaning describe traditional beliefs and personal symbolism.</p></details><details><summary>Delivery & payment</summary><p>Delivery is through J&amp;T Express. Charges and delivery times vary by destination. Check the <a class="text-link" href="https://www.jtexpress.ph/shipping-rates" target="_blank" rel="noopener">shipping rates</a> and <a class="text-link" href="https://www.jtexpress.ph/shipping-days" target="_blank" rel="noopener">delivery estimates</a>. We’ll confirm the final shipping charge and payment details on Messenger before you order.</p></details><details><summary>Damaged-item returns</summary><p>We accept returns for damaged items. Contact us on Messenger with your order details so we can help arrange the return. For resizing, please discuss your piece with us before ordering.</p></details><details><summary>Care & fit</summary><p>Handle your piece gently and store it separately. Ask us for care instructions specific to your stones, metal details, and stringing, and confirm any resizing arrangements before ordering.</p></details></div></div></div><section class="related"><h2>A few more to connect with.</h2><div class="product-grid">${cards(allProducts().filter(x=>x.id!==p.id&&x.category===p.category&&pricing.available(x)).slice(0,4))}</div></section>`;
  $('#sticky-name').textContent=p.name;$('#sticky-price').textContent=money(q.price);updateSticky();
- productObserver?.disconnect();productObserver=new IntersectionObserver(updateSticky,{threshold:0});productObserver.observe($('#purchase-actions'));
+ updateGalleryImage($('#main-product-image'),p,imageIndex);
+ if(lightbox.open)zoom();
+ productObserver?.disconnect();
+ if('IntersectionObserver' in window){
+  productObserver=new IntersectionObserver(updateSticky,{threshold:0});
+  productObserver.observe($('#purchase-actions'));
+ }
 }
 function updateSticky(){const p=store.getProductById(productId);const el=$('#purchase-actions');const rect=el?.getBoundingClientRect();const visible=!!rect&&rect.top<innerHeight-76&&rect.bottom>80;const show=!!p&&!!route.id&&!visible&&!sheet.open&&!lightbox.open;$('#mobile-purchase').hidden=!show;$('.mobile-nav').hidden=show;const needs=p&&(['bracelets','personalized'].includes(p.category)||p.isCustomBase);$('#sticky-add').textContent=!pricing.available(p)?'Sold out':needs&&!selectedSize?'Choose size':'Add to bag';$('#sticky-add').disabled=!pricing.available(p);}
-function updateCart(){const count=store.getCartCount();$$('.bag-count').forEach(el=>{el.textContent=count;el.hidden=!count;});if(sheet.open&&sheetMode==='cart')renderCart();}
+function updateCart(){const count=store.getCartCount();$$('.bag-count').forEach(el=>{el.textContent=count;el.hidden=!count;});if(sheet.open&&sheetMode==='cart')renderCart(true);}
 function openSheet(title,html,mode){const alreadyOpen=sheet.open;if(!alreadyOpen){opener=document.activeElement;history.replaceState({...history.state,scroll:scrollY},'',location.href);history.pushState({...history.state,overlay:'sheet'},'',location.href);}sheetMode=mode;$('#sheet-title').textContent=title;$('#sheet-body').innerHTML=html;sheet.setAttribute('aria-labelledby','sheet-title');if(!alreadyOpen)sheet.showModal();else $('.sheet-heading button').focus();updateSticky();}
 function closeSheet(back=true){sheet.querySelectorAll('iframe').forEach(frame=>frame.remove());if(sheet.open){suppressDialogBack=true;sheet.close();if(back&&history.state?.overlay==='sheet')history.back();}sheetMode='';updateSticky();}
 function cartInvalid(item){const p=store.getProductById(item.productId);const total=store.cart.filter(i=>i.productId===item.productId).reduce((n,i)=>n+i.quantity,0);return !pricing.available(p)?'This piece is no longer available. Remove it to continue.':p.stockQty!=null&&total>Number(p.stockQty)?`Only ${p.stockQty} available. Reduce the quantity to continue.`:'';}
-function cartRows(){return store.cart.map(i=>`<div class="cart-row"><img src="${esc(imageMap[i.image]||safe(i.image))}" alt="${esc(i.name)}" width="80" height="100"><div><h3>${esc(i.name)}</h3><p>${i.size==='N/A'?'Natural stone / charm':'Size: '+esc(i.size)}</p><p class="row-price">${money(i.price*i.quantity)}</p>${cartInvalid(i)?`<p class="invalid">${esc(cartInvalid(i))}</p>`:''}<div class="quantity"><button data-qty="-1" data-cart-id="${esc(i.id)}" aria-label="Decrease quantity of ${esc(i.name)}">−</button><span aria-label="Quantity">${i.quantity}</span><button data-qty="1" data-cart-id="${esc(i.id)}" aria-label="Increase quantity of ${esc(i.name)}">+</button><button class="remove" data-remove="${esc(i.id)}" aria-label="Remove ${esc(i.name)}">Remove</button></div></div></div>`).join('');}
-function renderCart(){const body=$('#sheet-body');body.innerHTML=store.cart.length?`${store.cartNotice?`<p class="notice" role="status">${esc(store.cartNotice)}</p>`:''}${cartRows()}<div class="cart-summary"><div><span>Items subtotal</span><strong>${money(store.cart.reduce((n,i)=>n+i.price*i.quantity,0))}</strong></div><p>Delivery cost and payment details are confirmed on Messenger.</p><button class="button primary" data-action="order" ${store.cart.some(cartInvalid)?'disabled':''}>Continue to Messenger</button><button class="button outline" data-action="close">Keep exploring</button></div>`:'<div class="empty"><h2>A little space for something special.</h2><p>Your bag is empty. Explore the collection to find your piece.</p><button class="button primary" data-action="browse">Explore the collection</button></div>';}
-function openCart(){refreshPrices(false);openSheet('Your bag','', 'cart');renderCart();}
+function cartRows(){return store.cart.map(i=>`<div class="cart-row"><img src="${esc(imageMap[i.image]||safe(i.image))}" alt="${esc(i.name)}" width="80" height="100"><div><h3>${esc(i.name)}</h3><p>${i.size==='N/A'?'Natural stone / charm':'Size: '+esc(i.size)}</p><p class="row-price">${money(i.price*i.quantity)}</p>${cartInvalid(i)?`<p class="invalid">${esc(cartInvalid(i))}</p>`:''}<div class="quantity"><button data-qty="-1" data-cart-id="${esc(i.id)}" aria-label="Decrease quantity of ${esc(i.name)}">−</button><span aria-label="Quantity">${i.quantity}</span><button data-qty="1" data-cart-id="${esc(i.id)}" aria-label="Increase quantity of ${esc(i.name)}">+</button><button class="remove" data-remove="${esc(i.id)}" data-cart-id="${esc(i.id)}" aria-label="Remove ${esc(i.name)}">Remove</button></div></div></div>`).join('');}
+let lastBagSummary = '';
+function renderCart(announce=false){
+ const focused = document.activeElement;
+ const body = $('#sheet-body');
+ const restoreFocus = body.contains(focused);
+ const previousRows = $$('.cart-row',body);
+ const rowIndex = previousRows.indexOf(focused.closest('.cart-row'));
+ body.innerHTML=store.cart.length?`${store.cartNotice?`<p class="notice" role="status">${esc(store.cartNotice)}</p>`:''}${cartRows()}<div class="cart-summary"><div><span>Items subtotal</span><strong>${money(store.cart.reduce((n,i)=>n+i.price*i.quantity,0))}</strong></div><p>Delivery cost and payment details are confirmed on Messenger.</p><button class="button primary" data-action="order" ${store.cart.some(cartInvalid)?'disabled':''}>Continue to Messenger</button><button class="button outline" data-action="close">Keep exploring</button></div>`:'<div class="empty"><h2>A little space for something special.</h2><p>Your bag is empty. Explore the collection to find your piece.</p><button class="button primary" data-action="browse">Explore the collection</button></div>';
+ if(restoreFocus){
+  const rows = $$('.cart-row',body);
+  const row = rows.find(item => $('[data-cart-id]',item)?.dataset.cartId === focused.dataset.cartId)
+   || rows[Math.min(rowIndex,rows.length-1)];
+  const equivalent = row && $$('button',row).find(button =>
+   button.dataset.qty === focused.dataset.qty
+   && button.hasAttribute('data-remove') === focused.hasAttribute('data-remove'));
+  const sameAction = focused.dataset.action && $$('button[data-action]',body)
+   .find(button => button.dataset.action === focused.dataset.action && !button.disabled);
+  (equivalent || sameAction || $('button:not(:disabled)',body))?.focus({preventScroll:true});
+ }
+ const count = store.getCartCount();
+ const subtotal = money(store.cart.reduce((total,item)=>total+item.price*item.quantity,0));
+ const summary = count ? `Bag has ${count} ${count===1?'item':'items'}. Items subtotal ${subtotal}.` : 'Your bag is empty.';
+ if(announce && summary!==lastBagSummary)$('#bag-update').textContent=summary;
+ if(!announce)$('#bag-update').textContent='';
+ lastBagSummary=summary;
+}
+function openCart(){refreshPrices(false);openSheet('Your bag','', 'cart');renderCart();$('.sheet-heading button').focus();}
 function add(){refreshPrices(false);const p=store.getProductById(productId);if(!p)return;const needs=['bracelets','personalized'].includes(p.category)||p.isCustomBase;if(needs&&!selectedSize){toast('Choose your bracelet size first.');$('#size-selection')?.scrollIntoView({block:'center'});$('input[name=size]')?.focus({preventScroll:true});return;}
  if(store.addToCart(p.id,needs?selectedSize:'N/A',needs?'Adult':'N/A')){toast(`${p.name} added to your bag.`);const b=$('[data-action=add]');if(b){b.textContent='Added to your bag ✓';setTimeout(()=>{if(productId===p.id&&b.isConnected)b.textContent='Add to bag · '+money(pricing.quote(p).price);},1800);}}else toast('That quantity is not available. Please check your bag.');}
 function publicProductLink(id){return `https://tarascollection.store/?item=${encodeURIComponent(id)}`;}
@@ -116,22 +165,47 @@ function sizeGuide(){openSheet('Find your fit.',`<div class="stack"><p>1. Wrap a
 function inquire(){const p=store.getProductById(productId);if(!p)return;openSheet('Make it personal.',`<p>Tell us what you have in mind for ${esc(p.name)}. We’ll confirm what’s possible and the final price.</p><form id="custom-form" style="margin-top:22px"><label class="form-field">Your wrist measurement (optional)<input name="wrist" placeholder="e.g. 16cm, relaxed fit" maxlength="80" value="${esc(selectedSize)}"></label><label class="form-field">Stones, charms or details<textarea name="notes" maxlength="800" placeholder="Tell us what you’d like to change…"></textarea></label><label class="form-field">Budget in PHP (optional)<input type="number" name="budget" min="0" inputmode="decimal" placeholder="Your preferred budget"></label><button class="button primary">Prepare Messenger message</button></form>`,'custom');}
 function filters(){openSheet('Find your piece.',`<form id="filters-form" class="filter-fields"><fieldset><legend>Availability</legend>${[['all','All pieces'],['available','Available now'],['sale','On sale'],['sold','Sold out']].map(([v,l])=>`<label class="check-label"><input type="radio" name="status" value="${v}" ${route.status===v?'checked':''}>${l}</label>`).join('')}</fieldset><label class="form-field">Minimum price (₱)<input type="number" min="0" step="any" inputmode="decimal" name="min" value="${esc(route.min)}" placeholder="No minimum"></label><label class="form-field">Maximum price (₱)<input type="number" min="0" step="any" inputmode="decimal" name="max" value="${esc(route.max)}" placeholder="No maximum"></label><label class="form-field">Stone or detail<input name="material" value="${esc(route.material)}" placeholder="e.g. quartz, amber, gold" maxlength="80"></label><p id="filter-error" class="filter-error" role="alert"></p><button class="button primary" id="apply-filters">Show pieces</button><button type="button" class="button outline" style="margin-top:10px" data-action="reset-filters">Clear all filters</button></form>`,'filters');updateFilterCount();}
 function updateFilterCount(){const form=$('#filters-form');if(!form)return;const next={...route,...Object.fromEntries(new FormData(form))};$('#apply-filters').textContent=`Show ${filteredProducts(next).length} pieces`;}
-function zoom(){const p=store.getProductById(productId);if(!p)return;const images=p.images||[];$('#lightbox-image').src=safe(images[imageIndex]||imageUrl(p));$('#lightbox-image').alt=`${p.name}, photograph ${imageIndex+1}`;$('#lightbox-count').textContent=`${imageIndex+1} / ${images.length||1}`;if(!lightbox.open)lightbox.showModal();updateSticky();}
-function setImage(i){const p=store.getProductById(productId);if(!p)return;const images=p.images||[];imageIndex=(i+images.length)%images.length;const el=$('#main-product-image');if(el){el.src=safe(images[imageIndex]);el.alt=`${p.name} — image ${imageIndex+1}`;}$$('[data-image]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.image)===imageIndex)));if(lightbox.open)zoom();}
+function updateGalleryImage(img,p,index){
+ const source=p.images?.[index];
+ delete img.dataset.fallbackTried;
+ img.dataset.localPhoto=imageMap[source]||'';
+ img.alt=`${p.name}, photograph ${index+1}`;
+ img.hidden=false;
+ img.parentElement.querySelector('.photo-unavailable').hidden=true;
+ img.src=safe(source||'assets/brand/icon.jpg');
+}
+function zoom(){
+ const p=store.getProductById(productId);if(!p)return;
+ updateGalleryImage($('#lightbox-image'),p,imageIndex);
+ const imageCount=p.images?.length||1;
+ $('#lightbox-count').textContent=`${imageIndex+1} / ${imageCount}`;
+ $$('.lightbox-controls button').forEach(button=>{button.disabled=imageCount<2;});
+ if(!lightbox.open)lightbox.showModal();
+ updateSticky();
+}
+function setImage(i){
+ const p=store.getProductById(productId);if(!p?.images?.length)return;
+ imageIndex=(i+p.images.length)%p.images.length;
+ updateGalleryImage($('#main-product-image'),p,imageIndex);
+ $$('[data-image]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.image)===imageIndex)));
+ if(lightbox.open)zoom();
+}
 function refreshPrices(notify=true){const before=lastPriceSignature;lastPriceSignature=allProducts().map(p=>`${p.id}:${pricing.quote(p).price}`).join('|');store.syncCartWithLiveCatalog();if(before&&before!==lastPriceSignature){if(!$('#catalog').hidden)renderCatalog();if(!$('#home').hidden)renderFeatured();if(route.id)renderProduct(route.id,true);if(sheetMode==='order'){closeSheet();toast('An offer ended or a price changed. Review your bag before continuing.');}else if(notify)toast('Prices have been updated for the current offers.');}scheduleExpiry();}
 function scheduleExpiry(){clearTimeout(expiryTimer);const now=Date.now(),ends=allProducts().map(p=>pricing.campaignEnd(p)).filter(n=>n>now);expiryTimer=setTimeout(()=>refreshPrices(),Math.min(ends.length?Math.min(...ends)-now+20:60000,60000));}
 async function refreshCatalog(){const version=++requestVersion;lastLiveFetch=Date.now();livePending=true;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try {
  const normalized=await window.TaraCatalog.load(fetch,controller.signal);if(version!==requestVersion)return;
  store.data=store.data||{storeInfo:store.getStoreInfo()};store.data.products=normalized;store.catalogState='ready';livePending=false;store.syncCartWithLiveCatalog();store.saveToStorage();
  }catch(e){if(version===requestVersion){livePending=false;store.catalogState='offline';store.notifyObservers();}}finally{clearTimeout(timer);}}
-function storeChanged(){const signature=JSON.stringify(store.data?.products||[]);if(signature!==lastProductsSignature){lastProductsSignature=signature;if(route.id)renderProduct(route.id,true);else if(route.name!=='home')renderCatalog();else renderFeatured();refreshPrices(false);}else if(!$('#catalog').hidden)renderCatalog();updateCart();}
+function storeChanged(){const signature=JSON.stringify(store.data?.products||[]);if(signature!==lastProductsSignature){lastProductsSignature=signature;if(route.id)renderProduct(route.id,true);else if(route.name!=='home')renderCatalog();else renderFeatured();refreshPrices(false);}else if(route.id&&!productId)renderProduct(route.id,true);else if(!$('#catalog').hidden)renderCatalog();updateCart();}
 async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copied. Paste your details in Messenger.');}catch{toast('Copy was unavailable. Select and copy the order details shown above.');const pre=$('.order-summary');if(pre){const selection=getSelection(),range=document.createRange();range.selectNodeContents(pre);selection.removeAllRanges();selection.addRange(range);pre.focus();}}}
 function actions(action){switch(action){case 'help':help();break;case 'cart':openCart();break;case 'close':closeSheet();break;case 'search':navigate('#shop');$('#search').focus();break;case 'browse':navigate('#shop');break;case 'filters':filters();break;case 'reset-filters':navigate('#'+(route.name==='home'?'shop':route.name));break;case 'add':add();break;case 'order':showOrder();break;case 'copy-order':refreshPrices(false);if(sheetMode==='order')copyText(orderText());break;case 'size-guide':sizeGuide();break;case 'inquire':inquire();break;case 'retry':refreshCatalog();toast('Refreshing the collection…');break;case 'zoom':zoom();break;case 'close-image':lightbox.close();updateSticky();break;case 'image-prev':setImage(imageIndex-1);break;case 'image-next':setImage(imageIndex+1);break;case 'care':openSheet('Care for your piece.', '<p>Store your bracelet separately and handle it gently. Materials vary, so ask us for cleaning, water exposure, and storage advice for your particular stones, metal details, and stringing.</p><div class="stack" style="margin-top:20px"><a class="button primary" href="https://m.me/109568137198741" target="_blank" rel="noopener">Ask about care</a></div>','care');break;case 'privacy':openSheet('Your information.', '<p>This storefront saves your shopping bag and a catalog snapshot in this browser. It does not take payment or create a customer account.</p><p style="margin-top:15px">Product images and catalog data are served through Supabase. Fonts load from Google Fonts. When you choose Messenger, Facebook processes the information you send under its own policies. Share delivery and payment details directly with us there.</p><p style="margin-top:15px">To remove this site’s saved bag and catalog from your device, clear its site data in your browser settings. Contact us with questions about information shared during ordering.</p>','privacy');}}
 document.addEventListener('click',e=>{const target=e.target.closest('button,a');if(!target)return;
+ if(target.tagName==='A'&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0))return;
  if(target.id==='messenger-order'){const before=orderText();refreshPrices(false);if(sheetMode!=='order'||store.cart.some(cartInvalid)||before!==orderText()){e.preventDefault();openCart();toast('Your bag changed. Please review it before continuing.');}return;}
  if(target.classList.contains('skip-link')){e.preventDefault();$('#main').focus();$('#main').scrollIntoView();return;}
  if(target.dataset.action){e.preventDefault();actions(target.dataset.action);return;}
- if(target.dataset.product){e.preventDefault();navigate('?item='+encodeURIComponent(target.dataset.product));return;}
+ if(target.hasAttribute('data-back-to-listing')&&history.state?.listingBack){e.preventDefault();history.back();return;}
+ if(target.dataset.product){e.preventDefault();navigate('?item='+encodeURIComponent(target.dataset.product),{focusProduct:target.dataset.product});return;}
  if(target.dataset.image!=null){setImage(Number(target.dataset.image));return;}
  if(target.dataset.qty){const id=target.dataset.cartId,delta=Number(target.dataset.qty);if(store.updateCartQuantity(id,delta)===false)toast('No more of this piece is currently available.');return;}
  if(target.dataset.remove){store.removeFromCart(target.dataset.remove);return;}
@@ -144,19 +218,35 @@ document.addEventListener('submit',e=>{if(e.target.id==='search-form'){e.prevent
  if(e.target.id==='filters-form'){e.preventDefault();const next={...route,...Object.fromEntries(new FormData(e.target))};if(next.min&&next.max&&Number(next.min)>Number(next.max)){$('#filter-error').textContent='Maximum price must be greater than or equal to minimum price.';return;}navigate(routeURL(next),{scroll:false});}
  if(e.target.id==='custom-form'){e.preventDefault();const p=store.getProductById(productId),d=Object.fromEntries(new FormData(e.target));const text=`Hi Tara’s Collection! I’m interested in ${p.name}.\n${publicProductLink(p.id)}\n${d.wrist?'Wrist / fit: '+d.wrist+'\n':''}${d.notes?'Preferences: '+d.notes+'\n':''}${d.budget?'Budget: '+money(d.budget)+'\n':''}Please confirm the design options, final price, and delivery. Thank you!`;openSheet('Your message',`<pre class="order-summary" tabindex="0">${esc(text)}</pre><div class="stack"><button class="button outline" id="copy-custom">Copy message</button><a class="button primary" href="https://m.me/109568137198741?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Open Messenger ${icon('chat')}</a></div><p style="margin-top:20px">Paste your message if needed, then send it to us to discuss your piece.</p>`,'custom-ready');$('#copy-custom').onclick=()=>copyText(text);}
 });
-$('#load-more').onclick=()=>{limit+=24;renderCatalog();};$('#sticky-add').onclick=add;
+$('#load-more').onclick=()=>{limit+=pageSize;renderCatalog();};$('#sticky-add').onclick=add;
 sheet.addEventListener('close',()=>{if(sheet.open)return;sheet.querySelectorAll('iframe').forEach(frame=>frame.remove());sheetMode='';if(!suppressDialogBack&&history.state?.overlay==='sheet')history.back();suppressDialogBack=false;opener?.isConnected&&opener.focus({preventScroll:true});updateSticky();});
 sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top)closeSheet();}});
 lightbox.addEventListener('close',updateSticky);lightbox.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')setImage(imageIndex-1);if(e.key==='ArrowRight')setImage(imageIndex+1);});
-window.addEventListener('popstate',()=>{if(sheet.open&&JSON.stringify(parseRoute())===JSON.stringify(route)){closeSheet(false);return;}renderRoute();window.scrollTo({top:history.state?.scroll||0,behavior:'instant'});});
+window.addEventListener('popstate',()=>{
+ if(sheet.open&&JSON.stringify(parseRoute())===JSON.stringify(route)){closeSheet(false);return;}
+ renderRoute(true);
+ if(!route.anchor)window.scrollTo({top:history.state?.scroll||0,behavior:'instant'});
+ focusCatalogProduct(history.state?.listing?.focusProduct);
+});
 window.addEventListener('storeUpdated',storeChanged);window.addEventListener('cartUpdated',updateCart);
 window.addEventListener('focus',()=>{refreshPrices();if(Date.now()-lastLiveFetch>60000)refreshCatalog();});document.addEventListener('visibilitychange',()=>{window.dispatchEvent(new Event('tara:viewchange'));if(!document.hidden)refreshPrices();});
 document.addEventListener('error',e=>{const img=e.target;if(img.dataset?.videoThumbnail&&!img.dataset.fallbackUsed){img.dataset.fallbackUsed='true';img.src=`https://i.ytimg.com/vi/${img.dataset.videoThumbnail}/hqdefault.jpg`;}},true);
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.product-photo')){const text=document.createElement('span');text.className='image-fallback';text.textContent='Photo coming soon';e.target.replaceWith(text);}},true);
+document.addEventListener('error',event=>{
+ const img=event.target;
+ if(img.tagName!=='IMG'||!img.matches('#main-product-image,#lightbox-image,.thumbnails img'))return;
+ if(img.dataset.localPhoto&&!img.dataset.fallbackTried){
+  img.dataset.fallbackTried='true';
+  img.src=img.dataset.localPhoto;
+  return;
+ }
+ img.hidden=true;
+ img.parentElement.querySelector('.photo-unavailable').hidden=false;
+},true);
 $('#year').textContent=new Date().getFullYear();
 fetch('data/image-map.json').then(r=>r.json()).then(map=>{imageMap=map;if(route.id)renderProduct(route.id,true);else if(route.name==='home')renderFeatured();else renderCatalog();}).catch(()=>{});
 try{lastListing=sessionStorage.getItem('tara_last_listing')||'#shop';}catch{}
-renderRoute();
+renderRoute(true);
 // The store's baseline init is asynchronous; live fetch begins after its baseline is set.
 function deferSection(selector,callback){const element=$(selector);if(!element)return;if(!('IntersectionObserver' in window)){callback();return;}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();callback();}},{rootMargin:'400px'});observer.observe(element);}
 const waitForBaseline=setInterval(()=>{if(store.data){clearInterval(waitForBaseline);refreshCatalog();deferSection('#customer-proofs',refreshProofs);deferSection('#leslie-videos',renderVideos);}},50);

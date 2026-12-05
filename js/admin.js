@@ -27,6 +27,27 @@ async function verifySecurePin(inputPin) {
   }
 }
 
+const CATALOG_PAGE_SIZE = 20;
+const adminText = value => String(value ?? "").replace(/[&<>"']/g, character =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+
+function adminMediaUrl(value, image = false) {
+  if (!value) return "";
+  if (image && /^data:image\/(?:jpeg|png|webp|gif);base64,/i.test(value)) return value;
+  try {
+    const url = new URL(value, location.href);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function listedSales(product) {
+  const quantity = Math.max(0, Number.parseInt(product.soldCount, 10) || 0);
+  const price = Number.parseFloat(product.price) || 0;
+  return { quantity, price, value: quantity * price };
+}
+
 class AdminDashboard {
   constructor() {
     this.isAdminLoggedIn = localStorage.getItem("tara_admin_authenticated") === "true";
@@ -35,6 +56,12 @@ class AdminDashboard {
     this.editingProductId = null;
     this.uploadedImageBase64 = null;
     this.uploadedProofBase64 = null;
+    this.catalogPage = 1;
+    this.catalogSelection = new Set();
+    this.catalogMatches = [];
+    this.catalogOnPage = [];
+    this.catalogBusy = false;
+    this.deletingProofs = new Set();
   }
 
   init() {
@@ -42,6 +69,7 @@ class AdminDashboard {
     this.bindProductForm();
     this.bindAutoDraftSaver();
     this.bindProofForm();
+    this.bindCatalogActions();
     this.checkSession();
 
     window.addEventListener("storeUpdated", () => {
@@ -278,6 +306,9 @@ class AdminDashboard {
           }
         }
         this.isAdminLoggedIn = false;
+        this.catalogSelection.clear();
+        this.catalogPage = 1;
+        this.renderInventoryList();
         localStorage.removeItem("tara_admin_authenticated");
         this.currentCustomer = null;
         localStorage.removeItem("tara_active_customer");
@@ -290,6 +321,7 @@ class AdminDashboard {
 
   /* --- INVENTORY LIST & STATUS FILTERING --- */
   filterByStatus(status) {
+    if (this.catalogBusy) return;
     this.activeStatusFilter = status;
     ["all", "Available", "Sold", "Hidden", "Sale"].forEach(k => {
       const cardId = k === "Sold Out" || k === "Sold" ? "stat-card-Sold" : `stat-card-${k}`;
@@ -304,6 +336,152 @@ class AdminDashboard {
       }
     });
     this.renderInventoryList();
+  }
+
+  bindCatalogActions() {
+    const get = id => document.getElementById(id);
+    if (!get("catalog-selection")) return;
+    const dialog = get("catalog-bulk-edit");
+    const form = get("catalog-bulk-form");
+
+    get("catalog-select-page").onchange = event => {
+      this.selectCatalogItems(this.catalogOnPage, event.target.checked);
+    };
+    get("catalog-select-results").onclick = () => this.selectCatalogItems(this.catalogMatches, true);
+    get("catalog-clear-selection").onclick = () => this.selectCatalogItems(this.catalogMatches, false);
+    for (const button of document.querySelectorAll("[data-change-catalog-page]")) {
+      button.onclick = () => this.goToCatalogPage(Number(button.dataset.changeCatalogPage));
+    }
+    get("catalog-delete-selected").onclick = () => this.requestCatalogDelete([...this.catalogSelection]);
+    get("catalog-edit-selected").onclick = () => {
+      const ids = [...this.catalogSelection];
+      if (ids.length === 1) {
+        this.openEditModal(ids[0]);
+      } else if (ids.length > 1) {
+        form.reset();
+        get("catalog-bulk-title").textContent = `Edit ${ids.length} items`;
+        get("catalog-bulk-result").textContent = "";
+        dialog.showModal();
+      }
+    };
+    get("catalog-bulk-cancel").onclick = () => dialog.close();
+    dialog.addEventListener("cancel", event => {
+      if (this.catalogBusy) event.preventDefault();
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (this.catalogBusy) return;
+      const values = new FormData(form);
+      const changes = {};
+      if (values.get("price") !== "") changes.price = Number(values.get("price"));
+      if (values.get("status")) changes.status = values.get("status");
+      if (values.get("featured")) changes.featured = values.get("featured") === "yes";
+      const result = get("catalog-bulk-result");
+      if (!Object.keys(changes).length) {
+        result.textContent = "Choose at least one field to update.";
+        return;
+      }
+      const ids = [...this.catalogSelection];
+      result.textContent = `Saving ${ids.length} items…`;
+      const confirmed = await this.applyCatalogChanges(ids, changes);
+      if (confirmed.size === ids.length) {
+        dialog.close();
+        get("catalog-action-result").focus();
+      } else {
+        const remaining = this.catalogSelection.size;
+        get("catalog-bulk-title").textContent = `Edit ${remaining} remaining ${remaining === 1 ? "item" : "items"}`;
+        result.textContent = get("catalog-action-result").textContent;
+        get("catalog-bulk-save").focus();
+      }
+    });
+  }
+
+  goToCatalogPage(delta) {
+    this.catalogPage += delta;
+    this.renderInventoryList();
+    const heading = document.getElementById("catalog-manager-title");
+    heading?.focus();
+    heading?.scrollIntoView({ block: "start" });
+  }
+
+  selectCatalogItems(products, checked) {
+    for (const product of products) {
+      if (checked) this.catalogSelection.add(product.id);
+      else this.catalogSelection.delete(product.id);
+    }
+    document.getElementById("catalog-action-result").textContent = "";
+    this.updateCatalogControls();
+  }
+
+  updateCatalogControls() {
+    const get = id => document.getElementById(id);
+    const pageCheck = get("catalog-select-page");
+    if (!pageCheck) return;
+    const selected = this.catalogSelection;
+    const onPage = this.catalogOnPage;
+    const matches = this.catalogMatches.length;
+    const selectedOnPage = onPage.filter(product => selected.has(product.id)).length;
+    const pages = Math.ceil(matches / CATALOG_PAGE_SIZE);
+    get("catalog-selected-count").textContent = `${selected.size} selected`;
+
+    pageCheck.checked = onPage.length > 0 && selectedOnPage === onPage.length;
+    pageCheck.indeterminate = selectedOnPage > 0 && !pageCheck.checked;
+    pageCheck.disabled = this.catalogBusy || !onPage.length;
+    const selectResults = get("catalog-select-results");
+    selectResults.hidden = matches <= onPage.length || !pageCheck.checked || selected.size === matches;
+    selectResults.textContent = `Select all ${matches} matching items`;
+    const clear = get("catalog-clear-selection");
+    clear.hidden = !selected.size;
+    selectResults.disabled = clear.disabled = this.catalogBusy;
+    get("catalog-edit-selected").disabled = get("catalog-delete-selected").disabled = this.catalogBusy || !selected.size;
+    for (const id of ["admin-search-catalog", "admin-category-filter", "admin-status-filter", "admin-clear-filters"]) {
+      const control = get(id);
+      if (control) control.disabled = this.catalogBusy;
+    }
+    for (const control of get("catalog-bulk-form").elements) control.disabled = this.catalogBusy;
+
+    for (const nav of document.querySelectorAll("[data-catalog-pages]")) {
+      nav.hidden = pages <= 1;
+      nav.querySelector('[data-change-catalog-page="-1"]').disabled = this.catalogBusy || this.catalogPage <= 1;
+      nav.querySelector('[data-change-catalog-page="1"]').disabled = this.catalogBusy || this.catalogPage >= pages;
+      nav.querySelector("[data-catalog-page-number]").textContent = `Page ${this.catalogPage} of ${Math.max(pages, 1)}`;
+    }
+    for (const checkbox of get("admin-product-list").querySelectorAll("[data-catalog-check]")) {
+      checkbox.checked = selected.has(checkbox.value);
+      checkbox.disabled = this.catalogBusy;
+    }
+    for (const button of get("admin-product-list").querySelectorAll("button")) button.disabled = this.catalogBusy;
+  }
+
+  async applyCatalogChanges(ids, changes) {
+    const result = document.getElementById("catalog-action-result");
+    this.catalogBusy = true;
+    this.updateCatalogControls();
+    result.textContent = changes ? "Saving changes…" : "Deleting items…";
+    let confirmed = new Set();
+    try {
+      confirmed = await window.TaraStore.changeProducts(ids, changes);
+      for (const id of confirmed) this.catalogSelection.delete(id);
+    } catch (error) {
+      console.warn("Catalog changes could not be confirmed:", error.message);
+    } finally {
+      this.catalogBusy = false;
+      this.renderInventoryList();
+      const remaining = ids.length - confirmed.size;
+      const done = changes ? "updated" : "deleted";
+      result.textContent = remaining
+        ? `${confirmed.size} ${done}. ${remaining} could not be confirmed. Refresh the catalog and review those items before trying again.`
+        : `${confirmed.size} ${confirmed.size === 1 ? "item" : "items"} ${done}.`;
+    }
+    return confirmed;
+  }
+
+  async requestCatalogDelete(ids, productName) {
+    if (!ids.length || this.catalogBusy) return;
+    const description = productName ? `“${productName}”` : `${ids.length} selected ${ids.length === 1 ? "item" : "items"}`;
+    if (!confirm(`Permanently delete ${description}? This removes the selected items from the store.`)) return;
+    await this.applyCatalogChanges(ids);
+    document.getElementById("catalog-action-result").focus();
   }
 
   renderInventoryList() {
@@ -326,19 +504,20 @@ class AdminDashboard {
       else if (prod.status === "Hidden") hidden++;
       if (window.TaraPricing.quote(prod).active) sale++;
 
-      const soldNum = parseInt(prod.soldCount || 0, 10);
-      const effectiveSold = Math.max(0, soldNum);
-      if (effectiveSold > 0) {
-        const origPrice = parseFloat(prod.price) || 0;
-        const salePct = parseFloat(prod.salePercentage) || 0;
-        const finalPrice = (salePct > 0) ? Number((origPrice * (1 - salePct / 100)).toFixed(2)) : origPrice;
-        grossSales += (effectiveSold * finalPrice);
-      }
+      grossSales += listedSales(prod).value;
     });
 
     const searchQuery = document.getElementById("admin-search-catalog")?.value.trim().toLowerCase() || "";
-    const statusFilter = this.activeStatusFilter || "all";
+    const statusFilter = this.activeStatusFilter === "Sold" ? "Sold Out" : this.activeStatusFilter || "all";
     const categoryFilter=document.getElementById("admin-category-filter")?.value||"all";
+    const filterKey = JSON.stringify([searchQuery, statusFilter, categoryFilter]);
+    if (this.catalogFilterKey !== filterKey) {
+      this.catalogFilterKey = filterKey;
+      this.catalogPage = 1;
+      this.catalogSelection.clear();
+      const result = document.getElementById("catalog-action-result");
+      if (result) result.textContent = "";
+    }
     let visibleProducts = products.filter(p => {
       const matchesSearch = !searchQuery || (p.name || "").toLowerCase().includes(searchQuery) || (p.category && p.category.toLowerCase().includes(searchQuery));
       const matchesStatus = statusFilter === "all" || (statusFilter === "Sale" ? window.TaraPricing.quote(p).active : statusFilter === "Available" ? window.TaraPricing.available(p) : statusFilter === "Sold Out" ? p.status!=="Hidden"&&!window.TaraPricing.available(p) : p.status === statusFilter);
@@ -346,7 +525,6 @@ class AdminDashboard {
       return matchesSearch && matchesStatus && matchesCategory;
     });
 
-    const count=document.getElementById("admin-filter-count");if(count)count.textContent=`${visibleProducts.length} of ${products.length} items`;
     // Ensure NEW items and recently added items are always displayed at the very top
     visibleProducts = visibleProducts.sort((a, b) => {
       const aNew = (a.badge === "NEW" || a.isNew === true) ? 1 : 0;
@@ -357,57 +535,86 @@ class AdminDashboard {
       return bTime - aTime;
     });
 
-    if (visibleProducts.length === 0) {
-      list.innerHTML = `<p class="text-center text-stone text-xs italic py-6">No catalog items found matching "${searchQuery}".</p>`;
+    this.catalogMatches = visibleProducts;
+    const presentIds = new Set(visibleProducts.map(product => product.id));
+    for (const id of this.catalogSelection) {
+      if (!presentIds.has(id)) this.catalogSelection.delete(id);
+    }
+    const pages = Math.max(1, Math.ceil(visibleProducts.length / CATALOG_PAGE_SIZE));
+    this.catalogPage = Math.min(this.catalogPage, pages);
+    const offset = (this.catalogPage - 1) * CATALOG_PAGE_SIZE;
+    this.catalogOnPage = visibleProducts.slice(offset, offset + CATALOG_PAGE_SIZE);
+    const count = document.getElementById("admin-filter-count");
+    if (count) count.textContent = visibleProducts.length
+      ? `Showing ${offset + 1}–${offset + this.catalogOnPage.length} of ${visibleProducts.length} matching items · ${products.length} total`
+      : `No matching items · ${products.length} total`;
+    if (!visibleProducts.length) {
+      list.innerHTML = '<p class="catalog-empty">No catalog items match your search or filters.</p>';
     }
 
-    visibleProducts.forEach(prod => {
+    this.catalogOnPage.forEach(prod => {
 
       const row = document.createElement("div");
       row.className = "flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white rounded-xl border border-stone/25 shadow-sm gap-3 transition-all hover:border-ocean/40";
 
-      const thumb = (Array.isArray(prod.images) && prod.images[0]) ? prod.images[0] : "assets/brand/logo.jpg";
-      let badgeColor = "bg-green-100 text-green-800 border-green-300";
-      if (prod.status === "Sold Out") badgeColor = "bg-red-100 text-red-800 border-red-300";
-      if (prod.status === "Hidden") badgeColor = "bg-gray-100 text-gray-800 border-gray-300";
+      const thumb = adminMediaUrl(prod.images?.[0], true) || "assets/brand/logo.jpg";
+      const saleQuote = window.TaraPricing.quote(prod);
+      const availability = prod.status === "Hidden" ? "Hidden" : window.TaraPricing.available(prod) ? "Available" : "Sold Out";
+      const badgeColor = {
+        Available: "bg-green-100 text-green-800 border-green-300",
+        "Sold Out": "bg-red-100 text-red-800 border-red-300",
+        Hidden: "bg-gray-100 text-gray-800 border-gray-300"
+      }[availability];
 
       const sectionLabel = (prod.category === "personalized" ? "Custom" : (prod.category || "")) + (prod.featured ? " + Featured ⭐" : "");
       const formattedPrice = (parseFloat(prod.price) || 0).toLocaleString();
 
       row.innerHTML = `
         <div class="flex items-start sm:items-center space-x-3.5 min-w-0 flex-1">
-          <img src="${thumb}" class="w-14 h-14 rounded-xl object-cover border border-stone/30 flex-shrink-0">
+          <label class="catalog-row-check"><input type="checkbox" data-catalog-check aria-label="Select ${adminText(prod.name || 'item')}"></label>
+          <img src="${adminText(thumb)}" alt="" loading="lazy" class="w-14 h-14 rounded-xl object-cover border border-stone/30 flex-shrink-0">
           <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <h4 class="font-serif font-bold text-base text-charcoal truncate">${prod.name || 'Unnamed Item'}</h4>
-              <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border flex-shrink-0 ${badgeColor}">${prod.status}</span>
+            <div class="catalog-item-heading flex items-center justify-between gap-2">
+              <h4 class="font-serif font-bold text-base text-charcoal">${adminText(prod.name || 'Unnamed Item')}</h4>
+              <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border flex-shrink-0 ${badgeColor}">${availability}</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 mt-1.5">
               <span class="text-sm font-extrabold text-ocean">₱${formattedPrice}</span>
-              ${parseFloat(prod.salePercentage) > 0 && prod.status !== "Sold Out" ? `<span class="text-[10px] bg-rust text-white border border-rust/30 px-2 py-0.5 rounded font-extrabold shadow-sm animate-pulse">🔥 ${prod.salePercentage}% OFF</span>` : ""}
-              <span class="text-[10px] bg-sand/80 px-2 py-0.5 rounded text-charcoal font-bold truncate">${sectionLabel}</span>
-              ${prod.stockQty && parseInt(prod.stockQty, 10) > 0 ? `<span class="text-[10px] bg-green-100 text-green-800 border border-green-300 px-2 py-0.5 rounded font-extrabold">📦 Qty: ${prod.stockQty}</span>` : ""}
+              ${saleQuote.active ? `<span class="text-[10px] bg-rust text-white border border-rust/30 px-2 py-0.5 rounded font-extrabold">${saleQuote.discount}% off</span>` : ""}
+              <span class="text-[10px] bg-sand/80 px-2 py-0.5 rounded text-charcoal font-bold truncate">${adminText(sectionLabel)}</span>
+              ${Number(prod.stockQty) > 0 ? `<span class="text-[10px] bg-green-100 text-green-800 border border-green-300 px-2 py-0.5 rounded font-extrabold">Qty: ${Number(prod.stockQty)}</span>` : ""}
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone/15 flex-shrink-0">
           <div class="flex items-center bg-sand/60 border border-stone/30 rounded-lg px-2 py-1 text-xs font-bold text-charcoal shadow-sm" title="Quickly adjust sold count">
-            <button onclick="window.TaraAdmin.adjustSoldCount('${prod.id}', -1)" class="w-6 h-6 rounded hover:bg-stone/20 text-charcoal flex items-center justify-center font-extrabold text-sm cursor-pointer">-</button>
-            <span class="px-2.5 text-xs text-rust font-extrabold whitespace-nowrap">${prod.soldCount || 0} Sold</span>
-            <button onclick="window.TaraAdmin.adjustSoldCount('${prod.id}', 1)" class="w-6 h-6 rounded hover:bg-stone/20 text-charcoal flex items-center justify-center font-extrabold text-sm cursor-pointer">+</button>
+            <button type="button" data-sold-down aria-label="Decrease sold count" class="w-6 h-6 rounded hover:bg-stone/20 text-charcoal flex items-center justify-center font-extrabold text-sm cursor-pointer">−</button>
+            <span class="px-2.5 text-xs text-rust font-extrabold whitespace-nowrap">${listedSales(prod).quantity} Sold</span>
+            <button type="button" data-sold-up aria-label="Increase sold count" class="w-6 h-6 rounded hover:bg-stone/20 text-charcoal flex items-center justify-center font-extrabold text-sm cursor-pointer">+</button>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="window.TaraAdmin.openEditModal('${prod.id}')" class="px-4 py-2 bg-charcoal hover:bg-ocean text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-sm">
+            <button type="button" data-edit-product class="px-4 py-2 bg-charcoal hover:bg-ocean text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-sm">
               Edit
             </button>
-            <button onclick="window.TaraAdmin.deleteProduct('${prod.id}')" class="text-red-500 hover:text-red-700 p-2 rounded-lg cursor-pointer transition-colors border border-red-200 hover:border-red-400 bg-red-50/50" title="Remove Product">
+            <button type="button" data-delete-product class="text-red-500 hover:text-red-700 p-2 rounded-lg cursor-pointer transition-colors border border-red-200 hover:border-red-400 bg-red-50/50" aria-label="Delete ${adminText(prod.name || 'item')}">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
             </button>
           </div>
         </div>
       `;
+      const checkbox = row.querySelector("[data-catalog-check]");
+      checkbox.value = prod.id;
+      checkbox.onchange = () => this.selectCatalogItems([prod], checkbox.checked);
+      row.querySelector("img").addEventListener("error", event => {
+        event.target.src = "assets/brand/logo.jpg";
+      }, { once: true });
+      row.querySelector("[data-sold-down]").onclick = () => this.adjustSoldCount(prod.id, -1);
+      row.querySelector("[data-sold-up]").onclick = () => this.adjustSoldCount(prod.id, 1);
+      row.querySelector("[data-edit-product]").onclick = () => this.openEditModal(prod.id);
+      row.querySelector("[data-delete-product]").onclick = () => this.deleteProduct(prod.id);
       list.appendChild(row);
     });
+    this.updateCatalogControls();
 
     const elTotal = document.getElementById("stat-total");
     const elAvail = document.getElementById("stat-available");
@@ -455,14 +662,7 @@ class AdminDashboard {
 
   deleteProduct(productId) {
     const product = window.TaraStore.getProductById(productId);
-    if (!product) return;
-    if (confirm(`Are you sure you want to delete "${product.name}" from your store inventory?`)) {
-      window.TaraStore.data.products = window.TaraStore.data.products.filter(p => p.id !== productId && p.name !== product.name);
-      window.TaraStore.saveData();
-      if (window.TaraStore?.deleteProductFromCloud) window.TaraStore.deleteProductFromCloud(product.id, product.name);
-      window.TaraApp?.showToast(`Removed "${product.name}" from catalog.`, "info");
-      this.renderInventoryList();
-    }
+    if (product) return this.requestCatalogDelete([productId], product.name);
   }
 
   /* --- PRODUCT FORM & EXPLICIT FEATURED OPTIONS --- */
@@ -828,6 +1028,7 @@ class AdminDashboard {
     this.renderStoneSizeSelector();
     this.updateSizeSectionVisibility();
 
+    this.originalProductFields = this.readProductForm();
     const modal = document.getElementById("admin-edit-modal");
     if (modal) {
       modal.style.removeProperty("display");
@@ -838,6 +1039,7 @@ class AdminDashboard {
   }
 
   closeProductModal() {
+    if (this.isSaving) return;
     const modal = document.getElementById("admin-edit-modal");
     if (modal) {
       modal.style.setProperty("display", "none", "important");
@@ -853,25 +1055,39 @@ class AdminDashboard {
     }
   }
 
-  async saveProductFromForm() {
-    if (this.isSaving) return; // Prevent double-clicking and duplicate uploads!
-    const name = document.getElementById("form-prod-name")?.value.trim();
-    const priceVal = parseFloat(document.getElementById("form-prod-price")?.value);
-    const salePercentage = parseFloat(document.getElementById("form-prod-sale-pct")?.value) || 0;
-    const saleUntil = document.getElementById("form-prod-sale-until")?.value || "";
-    const rawCatVal = document.getElementById("form-prod-cat")?.value || "bracelets-featured";
-    const status = document.getElementById("form-prod-status")?.value || "Available";
-    const badge = document.getElementById("form-prod-badge")?.value.trim() || "";
-    const stockQty = parseInt(document.getElementById("form-prod-qty")?.value, 10) || 0;
-    const soldCount = parseInt(document.getElementById("form-prod-sold")?.value, 10) || 0;
-    const desc = document.getElementById("form-prod-desc")?.value.trim() || "";
+  readProductForm() {
+    const field = id => document.getElementById(`form-prod-${id}`)?.value.trim() || "";
+    const categoryOption = field("cat") || "bracelets-featured";
+    const category = categoryOption.replace("-featured", "");
+    const status = field("status") || "Available";
+    return {
+      name: field("name"),
+      price: Number.parseFloat(field("price")),
+      salePercentage: Number.parseFloat(field("sale-pct")) || 0,
+      saleUntil: field("sale-until"),
+      category,
+      featured: categoryOption.endsWith("-featured"),
+      isCustomBase: category === "personalized",
+      status,
+      badge: status === "Sold Out" ? "SOLD OUT" : field("badge"),
+      stockQty: Number.parseInt(field("qty"), 10) || 0,
+      soldCount: Number.parseInt(field("sold"), 10) || 0,
+      description: field("desc"),
+      images: this.uploadedImages?.length ? [...this.uploadedImages] : ["assets/brand/logo.jpg"],
+      sizes: [...(this.selectedWristSizes || ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"])],
+      stoneSizes: [...(this.selectedStoneSizes || [])]
+    };
+  }
 
-    if (!name || isNaN(priceVal)) {
-      alert("⚠️ Please enter both a Product Name and a valid Price (in PHP)!");
+  async saveProductFromForm() {
+    if (this.isSaving) return;
+    const fields = this.readProductForm();
+    const { name, price } = fields;
+    if (!name || !Number.isFinite(price) || price < 0) {
+      alert("Enter a product name and a valid price in pesos.");
       return;
     }
 
-    const backup=JSON.parse(JSON.stringify(window.TaraStore.data.products));
     let saved=false;
     this.isSaving = true;
     const saveBtn = document.getElementById("admin-save-product-btn");
@@ -880,83 +1096,41 @@ class AdminDashboard {
       saveBtn.innerText = "Saving...";
     }
 
-    const isFeatured = rawCatVal.endsWith("-featured");
-    const actualCategory = rawCatVal.replace("-featured", "");
-
-    const finalImages = (this.uploadedImages && this.uploadedImages.length > 0) ? [...this.uploadedImages] : ["assets/brand/logo.jpg"];
-    const finalSizes = this.selectedWristSizes || ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"];
-    const finalStones = this.selectedStoneSizes || [];
-
-    const tabNames = {
-      "personalized": "Personalized tab",
-      "bracelets": "Bracelets tab",
-      "gemstones": "Natural Stones > Gemstones sub-tab",
-      "charms": "Natural Stones > Charms sub-tab",
-      "charms_grid": "Natural Stones > Charms Grid sub-tab"
-    };
-    const targetTabName = tabNames[actualCategory] || "catalog";
-    const destName = isFeatured ? `${targetTabName} & Home (Featured)` : `${targetTabName} only`;
+    const store = window.TaraStore;
 
     try {
       if (this.editingProductId) {
-        const existing = window.TaraStore.getProductById(this.editingProductId);
-        if (existing) {
-          existing.name = name;
-          existing.price = priceVal;
-          existing.salePercentage = salePercentage;
-          existing.saleUntil = saleUntil;
-          existing.category = actualCategory;
-          existing.featured = isFeatured;
-          existing.isCustomBase = (actualCategory === "personalized");
-          existing.status = status;
-          existing.badge = status === "Sold Out" ? "SOLD OUT" : badge;
-          existing.stockQty = stockQty;
-          existing.soldCount = soldCount;
-          existing.description = desc;
-          existing.images = finalImages;
-          existing.sizes = finalSizes;
-          existing.stoneSizes = finalStones;
-          const result=await window.TaraStore.saveProductToCloud(existing);if(!result?.ok)throw result?.error||new Error("Save failed");
+        const existing = store.getProductById(this.editingProductId);
+        if (!existing) throw new Error("The product was removed.");
+        const changes = Object.fromEntries(Object.entries(fields).filter(([key, value]) =>
+          JSON.stringify(value) !== JSON.stringify(this.originalProductFields?.[key])));
+        if (!Object.keys(changes).length) {
+          saved = true;
+          return;
         }
+        const confirmed = await store.changeProducts([existing.id], changes);
+        if (!confirmed.has(existing.id)) throw new Error("The update could not be confirmed.");
       } else {
-        const newId = window.TaraStore.generateCleanId ? window.TaraStore.generateCleanId(name) : (name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + "-" + Date.now().toString(36));
         const newProduct = {
-          id: newId,
-          name: name,
-          price: priceVal,
-          salePercentage: salePercentage,
-          saleUntil: saleUntil,
-          category: actualCategory,
-          featured: isFeatured,
-          isCustomBase: (actualCategory === "personalized"),
-          status: status,
-          badge: status === "Sold Out" ? "SOLD OUT" : (badge || "NEW"),
-          stockQty: stockQty,
-          soldCount: soldCount,
+          ...fields,
+          id: store.generateCleanId(name),
+          badge: fields.badge || "NEW",
           isNew: true,
-          createdAt: Date.now(),
-          description: desc,
-          images: finalImages,
-          sizes: finalSizes,
-          stoneSizes: finalStones
+          createdAt: Date.now()
         };
-        if (window.TaraStore && window.TaraStore.data && window.TaraStore.data.products) {
-          window.TaraStore.data.products.unshift(newProduct);
-          const result=await window.TaraStore.saveProductToCloud(newProduct);if(!result?.ok)throw result?.error||new Error("Save failed");
-        }
+        const result = await store.saveProductToCloud(newProduct);
+        if (!result?.ok) throw result?.error || new Error("Save failed.");
+        store.data.products.unshift(newProduct);
+        store.saveData();
       }
-
-      window.TaraStore.saveData();
       saved=true;
       localStorage.removeItem(ADMIN_DRAFT_KEY);
 
       window.TaraApp?.showToast(`Saved “${name}” to your store.`, "success");
     } catch (err) {
-      window.TaraStore.data.products=backup;
       console.error("Error saving product:", err);
       alert("Not saved to the store. Your form is still open. Check your connection and sign-in, then try Save Product again.");
     } finally {
-      // ALWAYS release saving lock and instantly close modal so user is NEVER stuck on 'Saving...'!
       this.isSaving = false;
       const saveBtn = document.getElementById("admin-save-product-btn");
       if (saveBtn) {
@@ -1027,14 +1201,18 @@ class AdminDashboard {
   }
 
   async deleteProof(proofId) {
-    if (confirm("Are you sure you want to delete this Proof of Transaction photo?")) {
-      window.TaraStore.data.customerProofs = (window.TaraStore.data.customerProofs || []).filter(p => p.id !== proofId && p.image !== proofId);
-      window.TaraStore.saveData();
-      if (window.TaraStore.deleteProofFromCloud) {
-        await window.TaraStore.deleteProofFromCloud(proofId);
-      }
+    if (!proofId || this.deletingProofs.has(proofId) || !confirm("Permanently delete this customer story?")) return;
+    this.deletingProofs.add(proofId);
+    this.renderProofsList();
+    try {
+      const removed = await window.TaraStore.deleteProofFromCloud(proofId);
+      window.TaraApp?.showToast(
+        removed ? "Customer story deleted." : "Deletion could not be confirmed. Refresh and review the story before trying again.",
+        removed ? "success" : "error"
+      );
+    } finally {
+      this.deletingProofs.delete(proofId);
       this.renderProofsList();
-      window.TaraApp?.showToast("Removed proof from website carousel.", "info");
     }
   }
 
@@ -1053,18 +1231,23 @@ class AdminDashboard {
       const card = document.createElement("div");
       card.className = "flex items-center space-x-3 bg-sand/40 p-3 rounded-xl border border-stone/20 shadow-sm relative group";
       
-      const linkPreview = proof.link ? `<a href="${proof.link}" target="_blank" class="text-[10px] font-bold text-[#1877F2] hover:underline block truncate">🔗 View Facebook Post</a>` : `<span class="text-[10px] text-stone font-semibold">No FB Link attached</span>`;
+      const link = adminMediaUrl(proof.link);
+      const image = adminMediaUrl(proof.image, true) || "assets/brand/logo.jpg";
+      const linkPreview = link ? `<a href="${adminText(link)}" target="_blank" rel="noopener" class="text-[10px] font-bold text-[#1877F2] hover:underline block truncate">View original post</a>` : '<span class="text-[10px] text-stone font-semibold">No original post linked</span>';
       
       card.innerHTML = `
-        <img src="${proof.image}" class="w-16 h-16 object-cover rounded-lg border border-stone/30 flex-shrink-0">
+        <img src="${adminText(image)}" alt="" loading="lazy" class="w-16 h-16 object-cover rounded-lg border border-stone/30 flex-shrink-0">
         <div class="flex-1 min-w-0">
-          <h4 class="font-serif font-bold text-xs text-charcoal truncate">${proof.caption || 'Verified Transaction'}</h4>
+          <h4 class="font-serif font-bold text-xs text-charcoal truncate">${adminText(proof.caption || 'Verified Transaction')}</h4>
           ${linkPreview}
         </div>
-        <button onclick="window.TaraAdmin.deleteProof('${proof.id || proof.image}')" class="p-2 text-red-500 hover:bg-red-100 rounded-lg cursor-pointer transition-colors" title="Delete Proof">
+        <button type="button" class="p-2 text-red-500 hover:bg-red-100 rounded-lg cursor-pointer transition-colors" aria-label="Delete customer story">
           🗑️
         </button>
       `;
+      const remove = card.querySelector("button");
+      remove.disabled = !proof.id || this.deletingProofs.has(proof.id);
+      remove.onclick = () => this.deleteProof(proof.id);
       list.appendChild(card);
     });
   }
@@ -1178,27 +1361,17 @@ class AdminDashboard {
     let itemsHTML = "";
 
     products.forEach(p => {
-      const soldNum = parseInt(p.soldCount || 0, 10);
-      const effectiveSold = Math.max(0, soldNum);
-      if (effectiveSold > 0) {
-        const origPrice = parseFloat(p.price) || 0;
-        const salePct = parseFloat(p.salePercentage) || 0;
-        const isSale = salePct > 0;
-        const unitPrice = isSale ? Number((origPrice * (1 - salePct / 100)).toFixed(2)) : origPrice;
-        const itemTotal = effectiveSold * unitPrice;
-        grossTotal += itemTotal;
-
-        const priceNote = isSale 
-          ? `Sale price (${effectiveSold} x ₱ ${unitPrice.toLocaleString()})`
-          : `List price (${effectiveSold} x ₱ ${unitPrice.toLocaleString()})`;
+      const { quantity, price, value } = listedSales(p);
+      if (quantity > 0) {
+        grossTotal += value;
 
         itemsHTML += `
           <div class="flex justify-between items-center py-3 border-b border-stone/20 text-xs sm:text-sm">
             <div class="pr-2">
-              <p class="font-serif font-bold text-charcoal">${effectiveSold} x ${p.name || 'Custom Bracelet'}</p>
-              <p class="text-[11px] text-stone font-medium mt-0.5">${priceNote}</p>
+              <p class="font-serif font-bold text-charcoal">${quantity} × ${adminText(p.name || 'Custom Bracelet')}</p>
+              <p class="text-[11px] text-stone font-medium mt-0.5">Current list price ₱${price.toLocaleString("en-PH")}</p>
             </div>
-            <span class="font-extrabold text-rust ml-2 whitespace-nowrap">₱ ${itemTotal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+            <span class="font-extrabold text-rust ml-2 whitespace-nowrap">₱ ${value.toLocaleString("en-PH", {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
           </div>
         `;
       }
@@ -1208,7 +1381,7 @@ class AdminDashboard {
       itemsHTML = `<p class="text-center text-stone text-xs italic py-8">No sold items recorded yet!</p>`;
     }
 
-    totalHeader.textContent = `Gross Sale: ₱ ${grossTotal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+    totalHeader.textContent = `₱ ${grossTotal.toLocaleString("en-PH", {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
     summaryList.innerHTML = itemsHTML;
 
     modal.classList.remove("hidden");

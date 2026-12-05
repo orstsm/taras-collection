@@ -73,7 +73,7 @@
 
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/management.css?v=20260909-5"></head>
+<link rel="stylesheet" href="css/management.css?v=20261205-1"></head>
 <body onload="window.TaraApp.switchView('admin-view')" class="bg-alabaster text-charcoal font-sans antialiased relative selection:bg-clay selection:text-white">
 
     <!-- TOP 2-TIER EDITORIAL HEADER -->
@@ -485,13 +485,64 @@
 
                 <div class="bg-sand/30 p-4 sm:p-6 rounded-2xl border border-stone/30">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                        <h3 class="font-serif font-bold text-lg text-charcoal">Manage Catalog Items</h3>
+                        <h3 id="catalog-manager-title" tabindex="-1" class="font-serif font-bold text-lg text-charcoal">Manage Catalog Items</h3>
                         <div class="relative flex-1 sm:max-w-xs">
-                            <input type="text" id="admin-search-catalog" placeholder="🔍 Search item name or category..." class="w-full px-3 py-2 pl-8 border border-stone/50 rounded-xl bg-white text-xs font-semibold focus:outline-none focus:border-ocean">
-                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-stone text-xs">🔍</span>
+                            <input type="search" id="admin-search-catalog" aria-label="Search catalog" placeholder="Search name or category" class="w-full px-3 py-2 pl-8 border border-stone/50 rounded-xl bg-white text-xs font-semibold focus:outline-none focus:border-ocean">
+                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-stone text-xs" aria-hidden="true">🔍</span>
                         </div>
                     </div>
+                    <div id="catalog-selection" class="catalog-selection">
+                        <div class="catalog-selection-tools">
+                            <label><input type="checkbox" id="catalog-select-page"> Select all on this page</label>
+                            <button type="button" id="catalog-select-results" hidden>Select all matching items</button>
+                            <span id="catalog-selected-count" role="status"></span>
+                        </div>
+                        <div class="catalog-selection-actions">
+                            <button type="button" id="catalog-clear-selection" hidden>Clear selection</button>
+                            <button type="button" id="catalog-edit-selected" disabled>Edit selected</button>
+                            <button type="button" id="catalog-delete-selected" disabled>Delete selected</button>
+                        </div>
+                        <p id="catalog-action-result" role="status" tabindex="-1"></p>
+                    </div>
+                    <nav class="catalog-pagination catalog-pagination-top" data-catalog-pages aria-label="Catalog pages, above items" hidden>
+                        <button type="button" data-change-catalog-page="-1">Previous</button>
+                        <p data-catalog-page-number></p>
+                        <button type="button" data-change-catalog-page="1">Next</button>
+                    </nav>
                     <div id="admin-product-list" class="space-y-3"></div>
+                    <nav id="catalog-pagination" class="catalog-pagination" data-catalog-pages aria-label="Catalog pages, after items" hidden>
+                        <button type="button" id="catalog-previous-page" data-change-catalog-page="-1">Previous</button>
+                        <p id="catalog-page-number" data-catalog-page-number></p>
+                        <button type="button" id="catalog-next-page" data-change-catalog-page="1">Next</button>
+                    </nav>
+                    <dialog id="catalog-bulk-edit" class="catalog-bulk-edit" aria-labelledby="catalog-bulk-title">
+                        <form id="catalog-bulk-form">
+                            <h3 id="catalog-bulk-title" tabindex="-1" autofocus>Edit selected items</h3>
+                            <p>Choose the fields to update. Leave the others as they are.</p>
+                            <label>Price (₱)<input name="price" type="number" min="0" step="0.01" placeholder="Leave unchanged"></label>
+                            <label>Availability
+                                <select name="status">
+                                    <option value="">Leave unchanged</option>
+                                    <option value="Available">Available</option>
+                                    <option value="Sold Out">Sold out</option>
+                                    <option value="Hidden">Hidden</option>
+                                </select>
+                            </label>
+                            <p class="catalog-bulk-hint">Items with zero stock still display as sold out.</p>
+                            <label>Featured placement
+                                <select name="featured">
+                                    <option value="">Leave unchanged</option>
+                                    <option value="yes">Feature items</option>
+                                    <option value="no">Remove from featured</option>
+                                </select>
+                            </label>
+                            <p id="catalog-bulk-result" role="status"></p>
+                            <div class="catalog-selection-actions">
+                                <button type="button" id="catalog-bulk-cancel">Cancel</button>
+                                <button type="submit" id="catalog-bulk-save">Save changes</button>
+                            </div>
+                        </form>
+                    </dialog>
                 </div>
 
                 <!-- NEW: VERSATILE ZERO-CODE CUSTOMER PROOFS MANAGEMENT -->
@@ -809,13 +860,13 @@
             <div class="p-5 bg-gradient-to-r from-ocean to-charcoal text-sand flex justify-between items-center border-b border-stone/20">
                 <div class="flex items-center space-x-2.5">
                     <span class="text-2xl">💰</span>
-                    <h3 class="text-lg font-serif font-bold text-white tracking-wide">Gross Sales Summary</h3>
+                    <h3 class="text-lg font-serif font-bold text-white tracking-wide">Estimated sales value</h3>
                 </div>
                 <button onclick="window.TaraAdmin.closeGrossSalesModal()" class="text-sand/80 hover:text-white font-extrabold text-xl p-1 leading-none cursor-pointer">&times;</button>
             </div>
             <div class="p-6 bg-sand/30 border-b border-stone/20 text-center">
-                <p id="gross-sales-total" class="text-2xl sm:text-3xl font-serif font-extrabold text-rust tracking-wider">Gross Sale: ₱ 0.00</p>
-                <p class="text-xs font-bold text-stone uppercase tracking-widest mt-1">Total Earnings From Sold Items</p>
+                <p id="gross-sales-total" class="text-2xl sm:text-3xl font-serif font-extrabold text-rust tracking-wider">₱ 0.00</p>
+                <p class="text-xs font-medium text-stone mt-1">Recorded quantities × current list prices. Actual sale prices and discounts may differ.</p>
             </div>
             <div class="p-6">
                 <h4 class="text-xs font-extrabold uppercase tracking-widest text-charcoal mb-3 flex items-center gap-2">
@@ -901,9 +952,9 @@
 
     <!-- SCRIPTS LOAD (STATIC ZERO-BUILD WITH SUPABASE CLOUD) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/pricing.js?v=20260909-5"></script>
-    <script src="js/store.js?v=20260909-5"></script>
-    <script src="js/admin.js?v=20260909-5"></script>
-    <script src="js/app.js?v=20260909-5"></script>
-<script src="js/admin-sales.js?v=20260909-5"></script><script src="js/management-workspace.js?v=20260909-5"></script></body>
+    <script src="js/pricing.js?v=20261205-1"></script>
+    <script src="js/store.js?v=20261205-1"></script>
+    <script src="js/admin.js?v=20261205-1"></script>
+    <script src="js/app.js?v=20261205-1"></script>
+<script src="js/admin-sales.js?v=20261205-1"></script><script src="js/management-workspace.js?v=20261205-1"></script></body>
 </html>

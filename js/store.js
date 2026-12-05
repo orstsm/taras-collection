@@ -311,29 +311,46 @@ class StoreManager {
     }
   }
 
-  async deleteProductFromCloud(id, name) {
-    if (!this.supabase || (!id && !name)) return;
-    try {
-      let err;
-      if (id) {
-        const res = await this.supabase.from("products").delete().eq("id", id);
-        err = res.error;
+  async writeRowsById(table, ids, changes) {
+    const confirmed = new Set();
+    if (!this.supabase) return confirmed;
+    const uniqueIds = [...new Set(ids.filter(id => typeof id === "string" && id))];
+
+    // Bound the size of the request URL when all catalog pages are selected.
+    for (let start = 0; start < uniqueIds.length; start += 20) {
+      const batch = uniqueIds.slice(start, start + 20);
+      try {
+        const rows = this.supabase.from(table);
+        const query = changes ? rows.update(changes) : rows.delete();
+        const { data, error } = await query.in("id", batch).select("id");
+        if (error) {
+          console.warn("Store write could not be confirmed:", error.message);
+          break;
+        }
+        for (const row of data || []) {
+          if (batch.includes(row.id)) confirmed.add(row.id);
+        }
+      } catch (error) {
+        console.warn("Store write could not be confirmed:", error.message);
+        break;
       }
-      if (name && !err) {
-        const res = await this.supabase.from("products").delete().eq("name", name);
-        err = res.error;
-      }
-      if (err) {
-        console.error("Supabase deletion error:", err);
-        if (err.code === '42501' || err.message?.toLowerCase().includes("row-level security") || err.message?.toLowerCase().includes("policy")) {
-          window.TaraApp?.showToast("⚠️ Supabase RLS delete denied. Re-login to Store Manager to authorize!", "error");
+    }
+    return confirmed;
+  }
+
+  async changeProducts(ids, changes) {
+    const confirmed = await this.writeRowsById("products", ids, changes);
+    if (confirmed.size && this.data) {
+      if (changes) {
+        for (const product of this.data.products) {
+          if (confirmed.has(product.id)) Object.assign(product, changes);
         }
       } else {
-        console.log(`☁️ Successfully removed item (${id || name}) from Supabase Cloud.`);
+        this.data.products = this.data.products.filter(product => !confirmed.has(product.id));
       }
-    } catch (e) {
-      console.error("Cloud deletion exception:", e);
+      this.saveData();
     }
+    return confirmed;
   }
 
   async saveProofToCloud(proof) {
@@ -363,20 +380,11 @@ class StoreManager {
   }
 
   async deleteProofFromCloud(id) {
-    if (!this.supabase || !id) return;
-    try {
-      const { error } = await this.supabase.from("proofs").delete().eq("id", id);
-      if (error) {
-        console.error("Supabase proof deletion error:", error);
-        if (error.code === '42501' || error.message?.toLowerCase().includes("row-level security")) {
-          window.TaraApp?.showToast("⚠️ Supabase RLS delete denied for proof. Re-login to Store Manager!", "error");
-        }
-      } else {
-        console.log(`☁️ Successfully removed proof (${id}) from Supabase Cloud.`);
-      }
-    } catch (e) {
-      console.error("Cloud deletion exception for proof:", e);
-    }
+    const confirmed = await this.writeRowsById("proofs", [id]);
+    if (!confirmed.has(id)) return false;
+    this.data.customerProofs = (this.data.customerProofs || []).filter(proof => proof.id !== id);
+    this.saveData();
+    return true;
   }
 
   /* --- ADMIN CATALOG OPERATIONS --- */
@@ -403,11 +411,7 @@ class StoreManager {
   }
 
   deleteProduct(id) {
-    const item = this.data.products.find(p => p.id === id);
-    const name = item ? item.name : null;
-    this.data.products = this.data.products.filter(p => p.id !== id && p.name !== name);
-    this.saveToStorage();
-    this.deleteProductFromCloud(id, name);
+    return this.changeProducts([id]);
   }
 
   setProductStatus(id, status) {

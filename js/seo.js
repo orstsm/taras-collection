@@ -9,6 +9,7 @@
   const p=id?window.TaraStore?.getProductById(id):null;
   document.querySelector('meta[name=description]').content=p?`${p.name} from Tara’s Collection. View photos, price and availability, then discuss your order or customization on Messenger.`:description;
   document.querySelector('meta[property="og:url"]').content=canonical;
+  document.querySelector('meta[property="og:title"]').content=document.title;
   let robots=document.querySelector('meta[name=robots]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.append(robots);}robots.content=(location.hash.includes('?')||(id&&(!p||p.status==='Hidden')))?'noindex,follow':'index,follow';
   let schema=document.getElementById('page-schema');if(!schema){schema=document.createElement('script');schema.type='application/ld+json';schema.id='page-schema';document.head.append(schema);}
   const organization={'@type':'Organization','@id':origin+'/#organization',name:'Tara’s Collection',url:origin+'/',logo:origin+'/assets/brand/logo.jpg',sameAs:['https://www.facebook.com/TarasOnline','https://www.youtube.com/@TARA-LNM']};
