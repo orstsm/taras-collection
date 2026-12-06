@@ -84,7 +84,7 @@ class AdminDashboard {
 
   /* --- AUTO-DRAFT SAVER ENGINE --- */
   bindAutoDraftSaver() {
-    const inputs = ["#form-prod-name", "#form-prod-price", "#form-prod-cat", "#form-prod-status", "#form-prod-badge", "#form-prod-qty", "#form-prod-sold", "#form-prod-img-url", "#form-prod-desc", "#form-prod-sale-pct", "#form-prod-sale-until"];
+    const inputs = ["#form-prod-name", "#form-prod-price", "#form-prod-cat", "#form-prod-rings", "#form-prod-necklaces", "#form-prod-status", "#form-prod-badge", "#form-prod-qty", "#form-prod-sold", "#form-prod-img-url", "#form-prod-desc", "#form-prod-sale-pct", "#form-prod-sale-until"];
     inputs.forEach(sel => {
       const el = document.querySelector(sel);
       if (el) {
@@ -110,6 +110,8 @@ class AdminDashboard {
       url: document.getElementById("form-prod-img-url")?.value || "",
       desc: document.getElementById("form-prod-desc")?.value || "",
       images: this.uploadedImages || [],
+      ringSizes: document.getElementById("form-prod-rings").value,
+      necklaceLengths: document.getElementById("form-prod-necklaces").value,
       sizes: this.selectedWristSizes || ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"],
       stoneSizes: this.selectedStoneSizes || [],
       savedAt: Date.now()
@@ -126,6 +128,8 @@ class AdminDashboard {
   clearUnfinishedDraft() {
     localStorage.removeItem(ADMIN_DRAFT_KEY);
     this.uploadedImages = [];
+    document.getElementById("form-prod-rings").value = "";
+    document.getElementById("form-prod-necklaces").value = "";
     this.selectedWristSizes = ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"];
     this.selectedStoneSizes = [];
     if (document.getElementById("form-prod-name")) document.getElementById("form-prod-name").value = "";
@@ -703,6 +707,9 @@ class AdminDashboard {
     const stonesWrapper = document.getElementById("form-prod-stones-wrapper");
     const catVal = document.getElementById("form-prod-cat")?.value || "";
     const isBracelet = catVal.startsWith("bracelets") || catVal.startsWith("personalized");
+    for (const category of ["rings", "necklaces"]) {
+      document.getElementById(`form-prod-${category}-wrapper`).classList.toggle("hidden", catVal.replace("-featured", "") !== category);
+    }
     if (wrapper) {
       if (isBracelet) wrapper.classList.remove("hidden");
       else wrapper.classList.add("hidden");
@@ -929,6 +936,8 @@ class AdminDashboard {
   openAddModal() {
     this.editingProductId = null;
     this.uploadedImages = [];
+    document.getElementById("form-prod-rings").value = "";
+    document.getElementById("form-prod-necklaces").value = "";
     this.selectedWristSizes = ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"];
     this.selectedStoneSizes = [];
     document.getElementById("admin-modal-title").innerHTML = `
@@ -956,6 +965,8 @@ class AdminDashboard {
         } else if (d.imgBase64) {
           this.uploadedImages = [d.imgBase64];
         }
+        document.getElementById("form-prod-rings").value = d.ringSizes || "";
+        document.getElementById("form-prod-necklaces").value = d.necklaceLengths || "";
         if (d.sizes && Array.isArray(d.sizes)) {
           this.selectedWristSizes = d.sizes;
         }
@@ -1001,7 +1012,11 @@ class AdminDashboard {
 
     this.editingProductId = p.id;
     this.uploadedImages = [...(p.images || [])];
-    this.selectedWristSizes = [...(p.sizes || ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"])];
+    const jewelrySizes = ["rings", "necklaces"].includes(p.category);
+    for (const category of ["rings", "necklaces"]) {
+      document.getElementById(`form-prod-${category}`).value = p.category === category && Array.isArray(p.sizes) ? p.sizes.join(", ") : "";
+    }
+    this.selectedWristSizes = [...((!jewelrySizes && p.sizes) || ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"])];
     this.selectedStoneSizes = [...(p.stoneSizes || [])];
     
     document.getElementById("admin-modal-title").textContent = `Edit: ${p.name}`;
@@ -1059,6 +1074,10 @@ class AdminDashboard {
     const field = id => document.getElementById(`form-prod-${id}`)?.value.trim() || "";
     const categoryOption = field("cat") || "bracelets-featured";
     const category = categoryOption.replace("-featured", "");
+    const jewelrySizes = ["rings", "necklaces"].includes(category);
+    const sizes = jewelrySizes
+      ? [...new Set(field(category).split(",").map(value => value.trim()).filter(Boolean))]
+      : [...(this.selectedWristSizes || ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"])];
     const status = field("status") || "Available";
     return {
       name: field("name"),
@@ -1074,8 +1093,8 @@ class AdminDashboard {
       soldCount: Number.parseInt(field("sold"), 10) || 0,
       description: field("desc"),
       images: this.uploadedImages?.length ? [...this.uploadedImages] : ["assets/brand/logo.jpg"],
-      sizes: [...(this.selectedWristSizes || ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"])],
-      stoneSizes: [...(this.selectedStoneSizes || [])]
+      sizes,
+      stoneSizes: jewelrySizes ? [] : [...(this.selectedStoneSizes || [])]
     };
   }
 

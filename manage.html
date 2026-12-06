@@ -757,6 +757,10 @@
                         <select id="form-prod-cat" class="w-full px-3 py-2.5 border border-stone/50 rounded-xl focus:border-ocean outline-none bg-white font-semibold text-xs">
                             <option value="bracelets">Bracelet (Bracelets Tab Only)</option>
                             <option value="bracelets-featured" selected>Bracelet - Add to Featured ⭐</option>
+                            <option value="rings">Ring (Rings Tab Only)</option>
+                            <option value="rings-featured">Ring - Add to Featured ⭐</option>
+                            <option value="necklaces">Necklace (Necklaces Tab Only)</option>
+                            <option value="necklaces-featured">Necklace - Add to Featured ⭐</option>
                             <option value="personalized">Custom Bracelet (Personalized Tab Only)</option>
                             <option value="personalized-featured">Custom Bracelet - Add to Featured ⭐</option>
                             <option value="gemstones">Gemstone (Natural Stones > Gemstones Only)</option>
@@ -811,6 +815,16 @@
                         <label class="block text-[11px] font-bold uppercase text-charcoal mb-1">Units Sold</label>
                         <input type="number" id="form-prod-sold" class="w-full px-3 py-2.5 border border-stone/50 rounded-xl focus:border-ocean outline-none text-xs font-extrabold text-rust" placeholder="0">
                     </div>
+                </div>
+                <div id="form-prod-rings-wrapper" class="hidden bg-white p-3.5 rounded-xl border border-stone/30">
+                    <label for="form-prod-rings" class="block text-[11px] font-bold uppercase text-charcoal">Ring sizes (optional)</label>
+                    <input id="form-prod-rings" type="text" placeholder="e.g. US 6, US 7, US 8" aria-describedby="form-prod-rings-hint" class="w-full p-2 border border-stone/40 rounded-lg mt-2">
+                    <p id="form-prod-rings-hint" class="text-xs mt-1">Separate choices with commas. Leave blank if there is only one fit.</p>
+                </div>
+                <div id="form-prod-necklaces-wrapper" class="hidden bg-white p-3.5 rounded-xl border border-stone/30">
+                    <label for="form-prod-necklaces" class="block text-[11px] font-bold uppercase text-charcoal">Necklace lengths (optional)</label>
+                    <input id="form-prod-necklaces" type="text" placeholder="e.g. 40 cm, 45 cm" aria-describedby="form-prod-necklaces-hint" class="w-full p-2 border border-stone/40 rounded-lg mt-2">
+                    <p id="form-prod-necklaces-hint" class="text-xs mt-1">Separate choices with commas. Leave blank if there is only one fit.</p>
                 </div>
                 <!-- WRIST SIZE AVAILABILITY SELECTOR (ONLY FOR BRACELETS/PERSONALIZED) -->
                 <div id="form-prod-sizes-wrapper" class="bg-white p-3.5 rounded-xl border border-stone/30">
@@ -953,8 +967,8 @@
     <!-- SCRIPTS LOAD (STATIC ZERO-BUILD WITH SUPABASE CLOUD) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/pricing.js?v=20261205-1"></script>
-    <script src="js/store.js?v=20261205-1"></script>
-    <script src="js/admin.js?v=20261205-1"></script>
+    <script src="js/store.js?v=20261206-1"></script>
+    <script src="js/admin.js?v=20261206-1"></script>
     <script src="js/app.js?v=20261205-1"></script>
-<script src="js/admin-sales.js?v=20261205-1"></script><script src="js/management-workspace.js?v=20261205-1"></script></body>
+<script src="js/admin-sales.js?v=20261205-1"></script><script src="js/management-workspace.js?v=20261206-1"></script></body>
 </html>

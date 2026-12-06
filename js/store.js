@@ -291,7 +291,7 @@ class StoreManager {
         createdAt: typeof prod.createdAt === "number" ? prod.createdAt : (Date.parse(prod.createdAt) || Date.now()),
         description: prod.description || "",
         images: Array.isArray(prod.images) ? prod.images : ["assets/brand/logo.jpg"],
-        sizes: Array.isArray(prod.sizes) ? prod.sizes : ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"],
+        sizes: Array.isArray(prod.sizes) ? prod.sizes : ["rings", "necklaces"].includes(prod.category) ? [] : ["14cm", "15cm", "16cm", "17cm", "18cm", "19cm", "20cm"],
         stoneSizes: Array.isArray(prod.stoneSizes) ? prod.stoneSizes : []
       };
       const { error } = await this.supabase.from("products").upsert(row);
@@ -473,10 +473,20 @@ class StoreManager {
     }
   }
 
-  addToCart(productId, size = "16cm", category = "Adult", quantity = 1, customNotes = "") {
+  acceptsCartSize(product, size) {
+    if (!["rings", "necklaces"].includes(product.category)) return true;
+    const options = Array.isArray(product.sizes) ? product.sizes : [];
+    return options.length ? options.includes(size) : size === "N/A";
+  }
+
+  addToCart(productId, size, category, quantity = 1, customNotes = "") {
     const product = this.getProductById(productId);
     if (!product) return false;
     if (!window.TaraPricing.available(product)) return false;
+    const jewelry = ["rings", "necklaces"].includes(product.category);
+    size = size || (jewelry ? "N/A" : "16cm");
+    category = jewelry ? "N/A" : category || "Adult";
+    if (!this.acceptsCartSize(product, size)) return false;
     const already = this.cart.filter(i => i.productId === productId).reduce((n,i) => n + i.quantity, 0);
     if (product.stockQty != null && already + quantity > Number(product.stockQty)) return false;
 
@@ -499,8 +509,8 @@ class StoreManager {
         salePercentage: salePct,
         saleUntil: product.saleUntil || "",
         image: (Array.isArray(product.images) && product.images[0]) ? product.images[0] : "assets/brand/logo.jpg",
-        size: size || "16cm",
-        category: category || "Adult",
+        size,
+        category,
         quantity: parseInt(quantity, 10) || 1,
         customNotes: customNotes || ""
       });

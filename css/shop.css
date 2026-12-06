@@ -25,7 +25,9 @@
 .media-caption button{background:transparent;border-color:#a5b8a044;color:#d6e2d7;font-size:11px;min-width:104px}
 .text-link{border:0;font-weight:500;gap:0;text-decoration:underline;text-decoration-color:#8d9b8b70;text-underline-offset:7px;text-decoration-thickness:1px}
 .text-link:hover{text-decoration-color:currentColor}
-.category-links{gap:14px;border:0}.category-links>a,.category-links>a+a{padding:28px;border:1px solid #e5e7df;border-radius:12px;background:#f2f2eb;transition:background .2s,border-color .2s}
+.category-links{gap:14px;border:0}
+@media(min-width:1100px){.category-links{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:320px) and (max-width:767px){.category-links{grid-template-columns:repeat(2,minmax(0,1fr))}}.category-links>a,.category-links>a+a{padding:28px;border:1px solid #e5e7df;border-radius:12px;background:#f2f2eb;transition:background .2s,border-color .2s}
 .category-links>a:hover{background:#e9eee4;border-color:#a4b39e}.category-links h3{font-size:25px;margin-bottom:9px}.category-links p{padding:0;font-size:13px}
 @media(max-width:1000px) and (min-width:768px){.hero{min-height:550px}.hero-copy{padding:50px 0 70px 32px}.hero-media{min-height:550px}.hero h1{font-size:43px}.hero-actions{gap:12px}.hero-actions .button{padding-inline:18px}.hero-actions .text-link{font-size:13px}}
 @media(max-width:767px){.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:33px 24px 0}.hero h1{font-size:41px;margin-bottom:14px}.hero .eyebrow{font-size:9px;margin-bottom:16px}.hero-description{font-size:14px}.hero-actions{margin-top:20px;gap:23px}.hero-actions .button{font-size:12px;padding:12px 19px;min-height:46px}.hero-actions .text-link{font-size:12px}.hero-note{font-size:10px;margin-top:17px}.hero-media{height:310px;min-height:0;margin:0 0 43px}.media-caption{left:24px;right:24px;bottom:13px;width:auto}.media-caption>span{font-size:8px}.media-caption button{font-size:10px;min-height:36px}.category-links{gap:10px}.category-links>a,.category-links>a+a{padding:19px 20px;border:1px solid #e5e7df}.category-links h3{font-size:22px;margin-bottom:5px}.category-links p{font-size:12px}}

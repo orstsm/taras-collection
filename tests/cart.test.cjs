@@ -10,3 +10,26 @@ test('New additions use full price after expiry',()=>{const store=setup();store.
 test('One-item stock cannot be oversold across sizes',()=>{const store=setup();store.data={products:[expired]};assert.equal(store.addToCart('serene','16cm'),true);assert.equal(store.addToCart('serene','17cm'),false);assert.equal(store.updateCartQuantity(store.cart[0].id,1),false);assert.equal(store.getCartCount(),1);});
 test('Sold out, hidden, and zero quantity cannot enter the bag',()=>{for(const item of [{...expired,status:'Hidden'},{...expired,status:'Sold Out'},{...expired,stockQty:0}]){const store=setup();store.data={products:[item]};assert.equal(store.addToCart('serene'),false);}});
 test('Reducing the final unit removes the cart row',()=>{const store=setup();store.data={products:[expired]};store.addToCart('serene');store.updateCartQuantity(store.cart[0].id,-1);assert.equal(store.getCartCount(),0);});
+
+test('Rings retain distinct sizes and share available inventory', () => {
+  const store = setup();
+  const ring = {...expired, id: 'jade-ring', category: 'rings', sizes: ['US 6', 'US 7'], stockQty: 2};
+  store.data = {products: [ring]};
+  assert.equal(store.addToCart(ring.id), false);
+  assert.equal(store.addToCart(ring.id, '16cm'), false);
+  assert.equal(store.addToCart(ring.id, 'US 6'), true);
+  assert.equal(store.addToCart(ring.id, 'US 7'), true);
+  assert.deepEqual(Array.from(store.cart, line => line.size), ['US 6', 'US 7']);
+  assert.equal(store.addToCart(ring.id, 'US 7'), false);
+});
+
+test('A necklace without length choices can be ordered until its options change', () => {
+  const store = setup();
+  const necklace = {...expired, id: 'jade-pendant', category: 'necklaces', sizes: []};
+  store.data = {products: [necklace]};
+  assert.equal(store.addToCart(necklace.id), true);
+  assert.equal(store.cart[0].size, 'N/A');
+  necklace.sizes = ['45 cm'];
+  assert.equal(store.acceptsCartSize(necklace, store.cart[0].size), false);
+  assert.equal(store.acceptsCartSize(necklace, '45 cm'), true);
+});

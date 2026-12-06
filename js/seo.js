@@ -1,6 +1,6 @@
 /* One current-page heading and canonical metadata, without indexing UI states. */
 (() => {
- const origin='https://tarascollection.store',description='Shop natural stone bracelets, crystals and charms from Tara’s Collection. Find your piece or personalize a bracelet, with friendly ordering via Messenger.';
+ const origin='https://tarascollection.store',description='Shop natural stone bracelets, rings, necklaces, crystals and charms from Tara’s Collection. Explore the pieces, find your fit and order through Messenger.';
  function heading(id,tag){const old=document.getElementById(id);if(!old||old.tagName.toLowerCase()===tag)return;const next=document.createElement(tag);for(const a of old.attributes)next.setAttribute(a.name,a.value);next.append(...old.childNodes);old.replaceWith(next);}
  function update(){
   const params=new URLSearchParams(location.search),id=params.get('item'),home=!document.getElementById('home').hidden,catalog=!document.getElementById('catalog').hidden;
